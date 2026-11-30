@@ -1,0 +1,35 @@
+# Manual check of the published package on a clean machine: no checkout, no cache, no settings. `uvx` installs it from
+# PyPI, the server downloads its data file, and a real MCP client makes one skill_trends call over stdio.
+name: Clean install
+on: workflow_dispatch
+permissions: {}
+jobs:
+  uvx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
+      - name: Install from PyPI and make one call
+        run: |
+          cat > client.py <<'EOF'
+          import asyncio
+
+          from mcp import ClientSession, StdioServerParameters
+          from mcp.client.stdio import stdio_client
+
+
+          async def main():
+              async with stdio_client(StdioServerParameters(command="uvx", args=["se-jobmarket-mcp"])) as (read, write):
+                  async with ClientSession(read, write) as session:
+                      await session.initialize()
+                      arguments = {"skills": ["kubernetes"], "region": "Stockholm", "from_month": "2024", "granularity": "year"}
+                      result = await session.call_tool("skill_trends", arguments)
+              print(result.structured_content)
+              assert not result.is_error and result.structured_content["series"]
+
+
+          asyncio.run(main())
+          EOF
+          uv run --no-project --python 3.12 --with mcp==2.3.0 client.py
