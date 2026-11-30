@@ -9,10 +9,8 @@ It analyses 441,000 Data/IT job ads from Arbetsförmedlingen (JobTech open data,
 weekly. It reports trends, not listings: the **share** of ads that ask for a skill, by month, quarter or year, sliced by
 county, occupation, employer, industry and seniority.
 
-> **Status:** not released yet. The install below works from v0.1.0.
->
 > Full write-up (findings, architecture, evaluation results) is coming. Until then, see the methodology resource
-> below and [docs/DECISIONS.md](docs/DECISIONS.md).
+> below and [docs/DECISIONS.md](https://github.com/epereira99/swedish-job-market-mcp/blob/main/docs/DECISIONS.md).
 
 ## Install
 
@@ -33,6 +31,9 @@ checked against its checksum and cached in `~/.cache/se-jobmarket-mcp`.
 ```
 
 **Claude Code:** `claude mcp add swedish-job-market -- uvx se-jobmarket-mcp`
+
+**Hosted, nothing to install** (Streamable HTTP, no key, rate-limited per IP), for clients that take a server URL:
+`https://se-jobmarket-mcp-733dajaipa-ma.a.run.app/mcp`
 
 Options (environment variables): `SE_JOBMARKET_NO_UPDATE=1` skips the daily check for newer data;
 `SE_JOBMARKET_DB=<path>` serves a local file instead.
@@ -61,4 +62,4 @@ The served file holds codes, employer names, labels and skill hits only: no ad t
 
 ## Licence
 
-Code: [MIT](LICENSE). The job ads keep their own licence (CC0).
+Code: [MIT](https://github.com/epereira99/swedish-job-market-mcp/blob/main/LICENSE). The job ads keep their own licence (CC0).

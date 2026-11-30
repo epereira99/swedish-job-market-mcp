@@ -41,7 +41,7 @@ jobs:
       - run: infra/smoke.sh "${{ vars.SERVICE_URL }}"
 
   pypi:
-    needs: test
+    needs: deploy # a PyPI version can't be reused, so a failed deploy must stop it
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
