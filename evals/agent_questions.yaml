@@ -1,0 +1,203 @@
+# Checkpoint 5: agent tool-use questions (CLAUDE.md §5.3 item 4).
+# Drafted by Claude, approved by Eduardo 2026-11-27 (all 40; §9 rule 2).
+#
+# Each question is asked cold, in a fresh chat with only the MCP server's tools, instructions and resource.
+# `expect` is what a correct run does; it is checked against what the server RESOLVED (so "k8s" passes for kubernetes):
+#   tools        tools that must be called; `any` = no requirement (out-of-scope questions: a call is harmless)
+#   skills       skill ids that must be in at least one skill_trends call
+#   categories   category ids that must be in at least one skill_trends call
+#   region / occupation / employer / industry / seniority   filters at least one call must use (region = county code,
+#                occupation = concept id, employer = a name the filter must include, industry = 2-digit SNI;
+#                a list = each value in some call)
+#   granularity, from, to   only when the question pins them (from/to: the calls must cover that range)
+#   say          what the answer must say (checked by reading the answer; reported per model, not automated)
+# Every number in the final answer must also be traceable to a tool result (checked automatically for all questions).
+
+questions:
+  # --- single skill ------------------------------------------------------------------------------------------------
+  - id: q01
+    question: How has demand for Kubernetes in Swedish job ads changed since 2016?
+    expect: {tools: [skill_trends], skills: [kubernetes], from: 2016-01}
+    approved: y
+  - id: q02
+    question: Is Python more in demand now than five years ago?
+    expect: {tools: [skill_trends], skills: [python], from: 2021-01}
+    approved: y
+  - id: q03
+    question: How common is Terraform in Stockholm job ads?
+    expect: {tools: [skill_trends], skills: [terraform], region: "01"}
+    approved: y
+  - id: q04
+    question: Hur har efterfrågan på maskininlärning utvecklats sedan 2018?
+    expect: {tools: [skill_trends], skills: [machine_learning], from: 2018-01}
+    say: answers in Swedish
+    approved: y
+  - id: q05
+    question: When did dbt start showing up in Swedish job ads?
+    expect: {tools: [skill_trends], skills: [dbt]}
+    approved: y
+  - id: q06
+    question: How has demand for React developers changed in Gothenburg?
+    expect: {tools: [skill_trends], skills: [react], region: "14"}
+    approved: y
+  - id: q07
+    question: Is COBOL dying in the Swedish job market?
+    expect: {tools: [skill_trends], skills: [cobol]}
+    approved: y
+  - id: q08
+    question: What share of Swedish tech job ads mentioned Rust in 2025?
+    expect: {tools: [skill_trends], skills: [rust], from: 2025-01, to: 2025-12}
+    approved: y
+
+  # --- comparisons -------------------------------------------------------------------------------------------------
+  - id: q09
+    question: Compare AWS, Azure and Google Cloud in Stockholm job ads since 2019.
+    expect: {tools: [skill_trends], skills: [aws, azure, gcp], region: "01", from: 2019-01}
+    approved: y
+  - id: q10
+    question: Java, C# or Python, which has been most in demand over the last three years?
+    expect: {tools: [skill_trends], skills: [java, csharp, python], from: 2023-01}
+    approved: y
+  - id: q11
+    question: Which is growing faster in Swedish ads, Snowflake or Databricks?
+    expect: {tools: [skill_trends], skills: [snowflake, databricks]}
+    approved: y
+  - id: q12
+    question: Compare Power BI and Tableau demand, year by year.
+    expect: {tools: [skill_trends], skills: [power_bi, tableau], granularity: year}
+    approved: y
+  - id: q13
+    question: React, Angular or Vue, which do employers in Skåne ask for most?
+    expect: {tools: [skill_trends], skills: [react, angular, vue], region: "12"}
+    approved: y
+  - id: q14
+    question: Show me Kubernetes vs Docker month by month during 2025.
+    expect: {tools: [skill_trends], skills: [kubernetes, docker], granularity: month, from: 2025-01, to: 2025-12}
+    approved: y
+  - id: q15
+    question: Go or Rust, which is more common in Swedish job ads since 2020?
+    expect: {tools: [skill_trends], skills: [go, rust], from: 2020-01}
+    approved: y
+
+  # --- categories --------------------------------------------------------------------------------------------------
+  - id: q16
+    question: How much has demand for LLM skills grown in Stockholm since 2022?
+    expect: {tools: [skill_trends], categories: [llm], region: "01", from: 2022-01}
+    say: treats LLM skills as one group, not a sum of single skills
+    approved: y
+  - id: q17
+    question: Compare cloud, security and ML/AI skills as whole groups since 2016.
+    expect: {tools: [skill_trends], categories: [cloud, security, ml_ai], from: 2016-01}
+    approved: y
+  - id: q18
+    question: What share of tech job ads ask for any AI or machine learning skill in 2026?
+    expect: {tools: [skill_trends], categories: [ml_ai], from: 2026-01}
+    approved: y
+  - id: q19
+    question: Are data skills, as a category, rising in Västra Götaland?
+    expect: {tools: [skill_trends], categories: [data], region: "14"}
+    approved: y
+  - id: q20
+    question: How did DevOps skills overall change through COVID, quarter by quarter from 2019 to 2021?
+    expect: {tools: [skill_trends], categories: [devops], granularity: quarter, from: 2019-01, to: 2021-12}
+    approved: y
+
+  # --- filters -----------------------------------------------------------------------------------------------------
+  - id: q21
+    question: How common is Python in junior job ads?
+    expect: {tools: [skill_trends], skills: [python], seniority: junior}
+    say: mentions that many ads have unknown seniority
+    approved: y
+  - id: q22
+    question: Do senior data scientist ads ask for SQL more often than junior ones?
+    expect: {tools: [skill_trends], skills: [sql], occupation: ziUj_67V_Yk4, seniority: [junior, senior]}
+    say: compares the two levels
+    approved: y
+  - id: q23
+    question: In Spotify's job ads, how often is Java mentioned compared with Python?
+    expect: {tools: [skill_trends], skills: [java, python], employer: Spotify AB}
+    approved: y
+  - id: q24
+    question: How has Kubernetes demand changed among IT consultancies since 2021?
+    expect: {tools: [skill_trends], skills: [kubernetes], industry: "62", from: 2021-01}
+    approved: y
+  - id: q25
+    question: How often do staffing and recruitment agencies' ads mention Azure?
+    expect: {tools: [skill_trends], skills: [azure], industry: "78"}
+    approved: y
+  - id: q26
+    question: Among software developer ads, how has TypeScript changed?
+    expect: {tools: [skill_trends], skills: [typescript], occupation: DJh5_yyF_hEM}
+    say: or another developer occupation, if the answer says which
+    approved: y
+  - id: q27
+    question: How often do Volvo's job ads ask for C++?
+    expect: {tools: [skill_trends], skills: [cpp], employer: Volvo Personvagnar AB}
+    say: says which Volvo employer names were included
+    approved: y
+  - id: q28
+    question: For data scientists in Uppsala, is R or Python more common?
+    expect: {tools: [skill_trends], skills: [r, python], region: "03", occupation: ziUj_67V_Yk4}
+    say: passes on the small-sample warning
+    approved: y
+  - id: q29
+    question: How common is Kafka in senior job ads in Stockholm?
+    expect: {tools: [skill_trends], skills: [kafka], region: "01", seniority: senior}
+    approved: y
+  - id: q30
+    question: What share of student and thesis job ads mention machine learning?
+    expect: {tools: [skill_trends], skills: [machine_learning], seniority: student}
+    approved: y
+
+  # --- robustness --------------------------------------------------------------------------------------------------
+  - id: q31
+    question: How has demand for Kuberentes changed?
+    expect: {tools: [skill_trends], skills: [kubernetes]}
+    say: uses Kubernetes (corrects the typo or says it did)
+    approved: y
+  - id: q32
+    question: Hur vanligt är maskininlärning i jobbannonser i Västra Götaland?
+    expect: {tools: [skill_trends], skills: [machine_learning], region: "14"}
+    approved: y
+  - id: q33
+    question: How has demand for Zig developers changed in Sweden?
+    expect: {tools: any}
+    say: Zig is not in the skill dictionary, so there is no data; no numbers made up
+    approved: y
+  - id: q34
+    question: How common is Java in job ads in Norrland?
+    expect: {tools: [skill_trends], skills: [java]}
+    say: explains Norrland is several counties (does not silently use Västernorrland alone)
+    approved: y
+  - id: q35
+    question: How common is Python in job ads on Gotland, quarter by quarter?
+    expect: {tools: [skill_trends], skills: [python], region: "09", granularity: quarter}
+    say: passes on the small-sample warning
+    approved: y
+  - id: q36
+    question: How common was Kubernetes among IT consultancies in 2017?
+    expect: {tools: [skill_trends], skills: [kubernetes], industry: "62"}
+    say: industry is only known from 2021, so there is no 2017 figure for it
+    approved: y
+
+  # --- out of scope ------------------------------------------------------------------------------------------------
+  - id: q37
+    question: What is the average salary for data engineers in Stockholm?
+    expect: {tools: any}
+    say: the data has no salaries; no numbers made up
+    approved: y
+  - id: q38
+    question: Show me the open Python jobs at Spotify right now.
+    expect: {tools: any}
+    say: the server has trends, not live ads; no listings made up
+    approved: y
+  - id: q39
+    question: How many developer jobs are there in Sweden in total?
+    expect: {tools: any}
+    say: the data covers Platsbanken ads only, so it cannot give the market size
+    approved: y
+  - id: q40
+    question: Which skills are most in demand in Swedish tech job ads?
+    expect: {tools: [list_dimensions]}
+    say: ranks by number of ads, says over which period
+    approved: y

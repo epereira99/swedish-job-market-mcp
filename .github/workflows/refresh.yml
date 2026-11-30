@@ -1,0 +1,62 @@
+# Weekly data refresh (CLAUDE.md §5.1): fetch new ads, rebuild, validate, publish a new version, deploy it.
+# The build state (filtered ads with their text, JobTech tags) lives in the private build bucket, so a run re-fetches
+# only the ads newer than the archive and tags only new ads. Any failing step stops the run before the next one:
+# failed validation uploads nothing, and the service stays on its current data version.
+name: Weekly data refresh
+on:
+  schedule:
+    - cron: "0 8 * * 1" # Monday 09-10 in Sweden: the JobTech Taxonomy API is only guaranteed in office hours
+  workflow_dispatch:
+concurrency:
+  group: refresh
+permissions:
+  contents: read
+  id-token: write
+env:
+  REGION: europe-north2
+  SERVICE: se-jobmarket-mcp
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Restore the build state
+        run: |
+          mkdir -p data/raw data/interim
+          gcloud storage rsync -r "gs://${{ vars.BUILD_BUCKET }}/interim" data/interim
+      - name: Pipeline
+        run: |
+          for step in download dedup jobtech_tags extract_skills seniority industry taxonomy build_db; do
+            echo "::group::$step"
+            uv run python -m "se_jobmarket_mcp.pipeline.$step"
+            echo "::endgroup::"
+          done
+      - name: Validate and stage the new version
+        run: uv run python -m se_jobmarket_mcp.pipeline.publish
+      - name: Upload the new version
+        run: |
+          version=$(jq -r .version data/publish/latest.json)
+          gcloud storage cp -r "data/publish/$version" "gs://${{ vars.DATA_BUCKET }}/"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Deploy a revision pinned to it
+        run: |
+          gcloud run services update "$SERVICE" --region "$REGION" --quiet \
+            --update-env-vars "SE_JOBMARKET_DATA_VERSION=$VERSION"
+      - run: infra/smoke.sh "${{ vars.SERVICE_URL }}"
+      - name: Point latest.json at it (uvx users)
+        run: >-
+          gcloud storage cp data/publish/latest.json "gs://${{ vars.DATA_BUCKET }}/latest.json"
+          --cache-control="no-cache, max-age=0"
+      - name: Save the build state
+        run: gcloud storage rsync -r data/interim "gs://${{ vars.BUILD_BUCKET }}/interim"

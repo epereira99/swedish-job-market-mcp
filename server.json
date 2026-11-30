@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epereira99/swedish-job-market-mcp",
+  "title": "Swedish Job Market",
+  "description": "Skill trends in 441,000 Swedish Data/IT job ads since 2016, by region, role and seniority",
+  "repository": {"url": "https://github.com/epereira99/swedish-job-market-mcp", "source": "github"},
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "se-jobmarket-mcp",
+      "version": "0.1.0",
+      "transport": {"type": "stdio"}
+    }
+  ]
+}

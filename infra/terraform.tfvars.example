@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars (git-ignored) and fill in: gcloud billing accounts list
+billing_account = "XXXXXX-XXXXXX-XXXXXX"

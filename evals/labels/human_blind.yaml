@@ -1,0 +1,692 @@
+- source_id: '8281933'
+  split: dev
+  seniority: student
+  languages_required:
+  - swedish
+  languages_merit: []
+  skills: []
+- source_id: '28928415'
+  split: dev
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - aaS
+  - API
+  - core networks
+  - network exposure
+  - Network APIs
+- source_id: 0017-159557
+  split: dev
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - C
+  - embedded systems
+  - elektronik
+  - hårdvarukonstruktion
+- source_id: '22988306'
+  split: dev
+  seniority: junior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - Visual Studio
+  - Visual Studio Code
+  - C++
+  - C#
+  - Yocto
+  - Linux
+  - Android
+  - IOS
+  - Android Studio
+  - Xcode
+  - Windows
+  - ChromeOS
+  - macOS
+  - signal processing
+  - video compression
+  - projektledning
+- source_id: '24360717'
+  split: dev
+  seniority: mid
+  languages_required:
+  - swedish
+  languages_merit: []
+  skills:
+  - networking
+  - LAN
+  - Wi-Fi
+  - Unix
+  - SQL
+  - Office 365
+  - Windows
+  - AIX
+  - Windows Server
+  - brandväggar
+  - EDI
+- source_id: f0c4491b8d4b6a5d0077002ddb82f72dc3fa27fb
+  split: dev
+  seniority: student
+  languages_required:
+  - swedish
+  languages_merit: []
+  skills: []
+- source_id: '26098043'
+  split: dev
+  seniority: unknown
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - automated testing
+  - agile
+  - Java
+  - C++
+  - GUI testing
+- source_id: '28237731'
+  split: dev
+  seniority: senior
+  languages_required: []
+  languages_merit:
+  - swedish
+  - english
+  skills:
+  - VMware VCF
+  - OpenShift
+  - Azure DevOps Server
+  - Software-Defined Networking
+  - Kafka
+  - CI/CD
+  - IREB
+  - REQB
+  - kravanalys
+  - kravhantering
+  - agil
+  - identitets- och åtkomsthantering
+  - middleware
+- source_id: '25412144'
+  split: dev
+  seniority: junior
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills: []
+- source_id: '30188300'
+  split: dev
+  seniority: unknown
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - GDPR
+  - CISA
+  - CISM
+  - Cybersecurity
+  - informationssäkerhet
+  - dataskydd
+  - ISO 27001
+  - riskanalys
+  - DPIA
+  - incidenthantering
+  - projektledning
+- source_id: '31367037'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - embedded systems
+  - cloud
+  - agile
+  - media streaming
+  - threat modeling
+- source_id: '23668176'
+  split: test
+  seniority: senior
+  languages_required:
+  - english
+  languages_merit: []
+  skills:
+  - Data Science
+  - AI
+  - Machine Learning
+  - Deep Learning
+  - Supervised Learning
+  - Unsupervised Learning
+  - Statistical modelling
+  - Optimization
+  - Python
+  - R
+  - Java
+  - Scala
+  - cloud
+  - Big data
+  - ODBC/JDBC
+  - SQL
+  - CI/CD
+  - Dockers
+  - Kubernetes
+  - Jenkins
+  - Airflow
+  - Spark Optimization
+  - HIVE Partitioning
+  - Linux
+  - Kafka
+  - Flink
+  - Data visualization
+  - Tensorflow
+  - Keras
+  - PyTorch
+  - Reinforcement learning
+  - API
+  - Web
+  - Spark
+  - shell scripting
+  - agile
+  - DevOps
+  - microservices
+  - computer vision
+  - NLP
+  - time series
+  - anomaly detection
+- source_id: '28893248'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - SCRUM
+- source_id: 0017-275991
+  split: test
+  seniority: senior
+  languages_required:
+  - english
+  languages_merit: []
+  skills: []
+- source_id: '7949626'
+  split: test
+  seniority: unknown
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - Microsofts klient- och serverplattformar
+  - Cisco
+  - nätverk
+  - klientadministration
+- source_id: '24013490'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - Linux
+  - UNIX
+  - continuous delivery
+  - Python
+  - Jenkins
+  - SQL
+  - Redis
+  - git
+  - Spinnaker
+  - Docker
+  - Kubernetes
+  - agile
+- source_id: dab867a10041ae662bf2080b37dca4c11c6e70fa
+  split: test
+  seniority: unknown
+  languages_required:
+  - swedish
+  languages_merit: []
+  skills:
+  - .Net
+  - C#
+  - Databases
+  - SQL
+  - MS-SQL
+  - PostgreSQL
+  - Web Development
+  - HTML
+  - Java Script
+  - Citrix
+  - Adobe
+  - Microsoft Office
+  - Ecos
+  - databasadministration
+  - scripting
+- source_id: '26717528'
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - React Native
+  - apputveckling
+  - fullstack
+- source_id: '27663943'
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - Application Security
+  - NIST
+  - ISO
+  - CIS
+  - network security
+  - cloud security
+  - information security
+  - security by design
+- source_id: '24832255'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - cybersecurity
+  - project management
+  - NIS
+  - säkerhetsskydd
+  - informationssäkerhet
+  - KSF
+- source_id: '29521703'
+  split: test
+  seniority: senior
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - project management
+  - JIRA
+  - agilt
+  - IT-säkerhet
+  - incidenthantering
+- source_id: '30809606'
+  split: test
+  seniority: senior
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - SAP
+  - Clean Core
+  - Java
+  - Node
+  - SAC
+  - Coupa
+  - P2P
+  - S/4HANA
+  - SAP BTP
+  - Integration Suite
+  - CAP
+- source_id: '8128325'
+  split: test
+  seniority: junior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - CRM
+  - BizWizard
+  - projektledning
+- source_id: '28676872'
+  split: test
+  seniority: senior
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - C++
+  - Linux
+  - API
+  - Rest API
+  - Fast API
+  - WebSockets
+  - Python
+  - PostgreSQL
+  - databases
+  - test automation
+  - C
+  - agile
+  - unit tests
+  - integration tests
+  - streaming data
+- source_id: 0017-40102
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - .NET
+  - C#
+  - SQL Server
+  - TFS
+- source_id: '8082311'
+  split: test
+  seniority: junior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - C
+  - C++
+  - Python
+  - Go
+  - Docker
+  - Kubernetes
+  - Microservices
+  - TCP/UDP
+  - Wireshark
+  - Linux
+  - Agile
+  - 5G
+  - IoT
+- source_id: '23928013'
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - embedded systems
+  - C++
+  - cloud
+  - agile
+- source_id: 83cf0d5d618c9514802b35132c994402c15917be
+  split: test
+  seniority: mid
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - databasadministration
+- source_id: '26053701'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - software calibration
+- source_id: '27505782'
+  split: test
+  seniority: mid
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - data engineering
+  - cloud
+  - AWS
+  - GCP
+  - Azure
+  - Data warehouse
+  - Airflow
+  - CI/CD
+  - git
+  - Docker
+  - Terraform
+  - Python
+  - Dataform
+  - DBT
+  - Matillion
+  - BigQuery
+  - App Engine
+  - SQL
+  - Node.js
+  - ETL
+  - ELT
+  - streaming data
+- source_id: '25150623'
+  split: test
+  seniority: junior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - CSS
+  - HTML
+  - JavaScript
+  - SiteVision
+  - Scrum
+  - CMS
+  - EpiServer
+  - SharePoint
+  - WordPress
+  - Velocity
+  - server-side JavaScript
+- source_id: '29433162'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - CRM
+  - SQL
+  - GCP
+  - data analysis
+  - data visualization
+  - A/B testing
+- source_id: '31338235'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - C
+  - Matlab
+  - Simulink
+  - engine management systems
+- source_id: '23733941'
+  split: test
+  seniority: unknown
+  languages_required:
+  - english
+  languages_merit: []
+  skills:
+  - IP
+  - SMTP
+- source_id: '29167124'
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - Microsoft Dynamics
+  - Azure
+  - data modeling
+  - information architecture
+  - master data management
+  - data lifecycle management
+- source_id: 0017-563688
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - Agile
+  - SCRUM
+  - Waterfall
+  - Project management
+- source_id: '7633450'
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - embedded systems
+- source_id: '23880843'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - networking
+  - PC
+  - wireless network
+  - security
+  - Microsoft Office
+  - incident management systems
+  - Windows
+  - Active Directory
+- source_id: 68e2f6895c21433d578c2dde558d3050f9d40738
+  split: test
+  seniority: unknown
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - Salesforce
+  - Apex
+  - Java
+- source_id: '26527485'
+  split: test
+  seniority: senior
+  languages_required:
+  - swedish
+  languages_merit: []
+  skills:
+  - .NET
+  - ASP.NET
+  - VB.NET
+- source_id: '28091698'
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - C#
+  - .NET
+  - SQL
+  - Elasticsearch
+  - MongoDB
+- source_id: '25443279'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - Android
+  - IOS
+- source_id: '29438795'
+  split: test
+  seniority: unknown
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - JavaScript
+  - React
+  - CSS
+  - Vue
+- source_id: '31378895'
+  split: test
+  seniority: senior
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - C++
+  - AI
+  - embedded systems
+  - real-time systems
+  - Linux
+  - cybersäkerhet
+  - AI-assisted development
+  - unit testing
+  - integration testing
+  - system testing
+  - model-based development
+- source_id: '8155724'
+  split: test
+  seniority: mid
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - Life Cycle Management
+  - PM3 model
+  - project management
+  - ITIL
+  - Application management
+- source_id: '28559615'
+  split: test
+  seniority: mid
+  languages_required:
+  - english
+  languages_merit: []
+  skills:
+  - Microsoft 365
+  - Intune
+  - Defender
+  - PowerShell
+  - Security
+  - networking
+  - Entra ID
+  - Windows
+  - ISO 27001
+  - GAMP
+  - Fortinet
+  - public cloud
+- source_id: 0017-250270
+  split: test
+  seniority: junior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - networking
+  - windows
+  - citrix
+  - outlook
+  - VPN
+  - mobile broadband
+  - printer management
+  - hardware
+  - Exchange
+  - Active Directory
+  - Portwise
+  - MS Office
+- source_id: '7705899'
+  split: test
+  seniority: junior
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - Service integration
+  - Service management
+  - SIAM
+  - ITIL
+  - service design
+- source_id: '23983682'
+  split: test
+  seniority: senior
+  languages_required: unknown
+  languages_merit: unknown
+  skills:
+  - UX Design
+  - user testing
+  - game development
+  - Unreal engine
+  - prototyping
+  - A/B testing
+  - analytics
+- source_id: 022db78ab0c3730a00df52348b4c3925adc476fb
+  split: test
+  seniority: junior
+  languages_required:
+  - swedish
+  - english
+  languages_merit: []
+  skills:
+  - PHP
+  - Apache
+  - C#
+  - Windows Server
+  - IIS
+  - Windows 10
+  - Active directory
+  - nätverk

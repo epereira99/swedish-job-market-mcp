@@ -1,0 +1,595 @@
+- source_id: '31367037'
+  accepted:
+  - monitoring
+  rejected:
+  - camera systems
+  - on-premises
+  - coding
+  - testing
+  - deployment
+  - video
+  - audio
+  - metadata
+  human_rejected: []
+  written:
+    monitoring: y
+    on-premises: n
+    coding: n
+    testing: n
+    deployment: n
+    video: n
+    audio: n
+    metadata: n
+    camera systems: n
+- source_id: '23668176'
+  accepted:
+  - databases
+  - data mining
+  - prescriptive analytics
+  - speech processing
+  - database management
+  - streaming analytics
+  - speech
+  - text
+  rejected:
+  - computer science
+  - engineering
+  - workload management
+  - data storytelling
+  - computer perception
+  human_rejected: []
+  written:
+    computer science: n
+    data base: y
+    streaming analytics: y
+    speech: y
+    data mining: y
+    computer perception technologies: n
+    prescriptive analytics: y
+    engineering: n
+    data base search & management: y
+    workload management: n
+    storytelling: n
+    text: y
+- source_id: '28893248'
+  accepted: []
+  rejected:
+  - software development
+  human_rejected: []
+  written:
+    programvaruutveckling: n
+- source_id: 0017-275991
+  accepted: []
+  rejected:
+  - RFP
+  - MIS
+  - pricing
+  - request for proposal
+  - negotiation
+  - best and final offer
+  - ICWA
+  - BCom
+  human_rejected: []
+  written:
+    icwa: n
+    bcom: n
+    rfp: n
+    pricing: n
+    mis: n
+    customer negotiations: n
+    bafo: n
+- source_id: '7949626'
+  accepted: []
+  rejected:
+  - Microsoft products
+  human_rejected:
+  - klientadministration
+  written:
+    microsofts produkter: n
+- source_id: '24013490'
+  accepted:
+  - scripting
+  - YAML
+  - JSON
+  rejected:
+  - deployment pipeline
+  - automation
+  - deployment tools
+  human_rejected: []
+  written:
+    delivery/deployment pipeline: n
+    scripting: y
+    yaml: y
+    json: y
+    automation: n
+    deployment tools: n
+- source_id: dab867a10041ae662bf2080b37dca4c11c6e70fa
+  accepted:
+  - networking
+  - JavaScript
+  - network
+  rejected:
+  - system administration
+  - systems development
+  - system development
+  - software development
+  - IT environment
+  human_rejected: []
+  written:
+    systemförvaltning: n
+    javascript: y
+    nätverk: y
+    systemutveckling: n
+    it-miljö för kontor: n
+- source_id: '26717528'
+  accepted: []
+  rejected:
+  - system development
+  human_rejected:
+  - apputveckling
+  written:
+    systemutveckling: n
+- source_id: '27663943'
+  accepted:
+  - software security
+  - project management
+  rejected:
+  - security assessments
+  - security compliance
+  - privacy
+  - security reviews
+  - compliance
+  - security audit remediation
+  - IT and security assessment
+  human_rejected: []
+  written:
+    security assessments: n
+    security compliance: n
+    privacy: n
+    security audit remediation: n
+    project manager: y
+    security reviews: n
+    software security: y
+    compliance: n
+    it & security assessments: n
+- source_id: '24832255'
+  accepted:
+  - crisis management
+  - networking
+  - crisis preparedness
+  rejected:
+  - Swedish Security Service security protection regulations
+  - IT systems
+  - security requirements
+  - guidelines
+  - information systems
+  - business responsibility
+  human_rejected: []
+  written:
+    krisberedskap: y
+    säkerhetspolisens föreskrifter och vägledningar: n
+    nätverk: y
+    informationssystem: n
+    it-system: n
+    krav på säkerhetsfunktioner i it-system: n
+    vägledningar: n
+    affärsansvar: n
+- source_id: '29521703'
+  accepted:
+  - database management
+  - Swedish Protective Security Act
+  - GDPR
+  - databases
+  - security protection act
+  rejected:
+  - server administration
+  - Säkerhetsskyddslagen
+  - classified operations
+  - IT operations
+  - Scrum Master
+  - Team Lead
+  - servers
+  - application management
+  human_rejected: []
+  written:
+    scrum master: n
+    servrar: n
+    databaser: y
+    applikationshantering: n
+    säkerhetsskyddslagen: y
+    it-drift: n
+    säkerhetsklassad verksamhet: n
+    gdpr: y
+    team lead: n
+- source_id: '30809606'
+  accepted:
+  - release management
+  rejected:
+  - fit-to-standard
+  - IT governance
+  - two-tier landscape
+  - two-tier ERP
+  - governance
+  - fit-to-standard analysis
+  - fit-gap analysis
+  - indirect procurement
+  human_rejected: []
+  written:
+    two-tier: n
+    indirekt inköp: n
+    fit-to-standard: n
+    fit-gap: n
+    governance: n
+    releasehantering: y
+    hybrida eller two-tier-landskap: n
+- source_id: '8128325'
+  accepted:
+  - project planning
+  rejected:
+  - partner portal
+  - e-commerce
+  - superuser
+  human_rejected: []
+  written:
+    partnerportal: n
+    programplanering: y
+    e-com: n
+    superuser: n
+- source_id: '28676872'
+  accepted:
+  - fastAPI
+  - web development
+  - web technology
+  - web technologies
+  - backend
+  - frontend
+  - FastAPI
+  rejected:
+  - legacy application maintenance
+  - sprint planning
+  human_rejected: []
+  written:
+    fastapi: y
+    webbteknik: y
+    sprintplanering: n
+    legacy-applikation: n
+    back-end: y
+    front-end: y
+- source_id: 0017-40102
+  accepted:
+  - web development
+  rejected: []
+  human_rejected: []
+  written:
+    webb: y
+- source_id: '8082311'
+  accepted: []
+  rejected:
+  - network protocol analyzer
+  human_rejected: []
+  written:
+    trace-verktyg: n
+- source_id: '26053701'
+  accepted:
+  - embedded software development
+  - software development
+  rejected:
+  - chassis electronics
+  - tuning
+  - attribute tuning
+  - chassis software
+  - troubleshooting
+  - verification and validation
+  - process definition
+  human_rejected: []
+  written:
+    embedded sw developers: y
+    chassis software: n
+    electronics: n
+    tuning: n
+    verification and validation: n
+    sw troubleshoot: n
+    software development: y
+    attribute tuning: n
+    process definition: n
+- source_id: '27505782'
+  accepted:
+  - data pipelines
+  - agile
+  rejected:
+  - data processing applications
+  - data platform
+  - client logging
+  human_rejected: []
+  written:
+    agile: y
+    client logging: n
+    data pipelines: y
+    data processing applications: n
+    data platform: n
+- source_id: '29433162'
+  accepted:
+  - cloud analytics
+  rejected:
+  - customer data
+  - customer journey automation
+  human_rejected: []
+  written:
+    customer journey automation: n
+    cloud analytics environments: y
+    customer data: n
+- source_id: '31338235'
+  accepted: []
+  rejected:
+  - automotive engineering
+  - automotive software development
+  - simulation
+  human_rejected: []
+  written:
+    software development within the automotive industry: n
+    simulation environment: n
+- source_id: '23733941'
+  accepted: []
+  rejected:
+  - technical troubleshooting
+  - IT
+  - server installation
+  human_rejected: []
+  written:
+    it: n
+    server-installationer: n
+    felsöka tekniska problem: n
+- source_id: '29167124'
+  accepted:
+  - data science
+  - solution architecture
+  rejected:
+  - data ethics
+  - domain architecture
+  - data and AI ethics
+  - canonical schemas
+  - data flows
+  - canonical formats
+  - Data & AI Ethics
+  - Canonical Schemas
+  - business intelligence
+  human_rejected: []
+  written:
+    data & ai ethics: n
+    canonical schemas: n
+    business intelligence: n
+    data flows: n
+    domain architects: n
+    canonical formats: n
+    data scientist: y
+    solution architect: y
+- source_id: 0017-563688
+  accepted: []
+  rejected:
+  - procurement
+  - vendor relations
+  - dependency management
+  - stakeholder management
+  - change management
+  human_rejected: []
+  written:
+    procurement: n
+    change management: n
+    dependency management: n
+    vendor relations: n
+    stakeholder: n
+- source_id: '7633450'
+  accepted: []
+  rejected:
+  - project management
+  - software development
+  - Scrum Master
+  - Project Manager
+  human_rejected: []
+  written:
+    scrum master: n
+    projektledare: n
+    utveckling: n
+- source_id: '23880843'
+  accepted:
+  - printer management
+  - ticketing systems
+  rejected:
+  - technical support
+  - troubleshooting
+  - software
+  - IT support
+  - application support
+  human_rejected:
+  - PC
+  written:
+    skrivarhantering: y
+    ärendehanteringssystem: y
+    tekniska kunskaper: n
+    felsöka: n
+    mjukvara: n
+    it-support: n
+    applikation support: n
+- source_id: 68e2f6895c21433d578c2dde558d3050f9d40738
+  accepted:
+  - backend development
+  - frontend development
+  - system integration
+  - backend
+  - frontend
+  - integration
+  rejected:
+  - SAP
+  - project management
+  - administration
+  human_rejected: []
+  written:
+    backend: y
+    frontend: y
+    integrationer: y
+    sap: n
+    projektledning: n
+    administration: n
+- source_id: '28091698'
+  accepted:
+  - document database
+  rejected: []
+  human_rejected: []
+  written:
+    dokumentdatabas: y
+- source_id: '29438795'
+  accepted:
+  - frontend development
+  - frontend
+  rejected: []
+  human_rejected: []
+  written:
+    frontend: y
+- source_id: '31378895'
+  accepted:
+  - automated testing
+  - requirements elicitation
+  - requirements analysis
+  rejected: []
+  human_rejected: []
+  written:
+    automatiserad testning: y
+    kravanalys: y
+    kravframtagning: y
+- source_id: '8155724'
+  accepted: []
+  rejected:
+  - IT operations management
+  - IT infrastructure
+  - third-party suppliers
+  - multisourcing
+  - IT operations and maintenance
+  - retail
+  human_rejected:
+  - Application management
+  written:
+    it infrastruktur: n
+    multisourcing: n
+    förvaltnings- och driftsfrågor: n
+    3:e parts leverantörer: n
+    detaljhandeln: n
+- source_id: '28559615'
+  accepted:
+  - application deployment
+  - requirements engineering
+  - system administration
+  - SaaS
+  - application distribution
+  - requirements management
+  rejected:
+  - software development
+  - network equipment
+  - system operations
+  - log analysis
+  - process improvement
+  - system lifecycle management
+  - IT support
+  - system development
+  - HP
+  - system validation
+  - log review
+  - testing
+  human_rejected: []
+  written:
+    systemadministration: y
+    systemutveckling: n
+    nätverksutrustning: n
+    hp: n
+    systemkravshantering: y
+    systemvalidering: n
+    loggranskning: n
+    testning: n
+    saas-lösningar: y
+    systemdrift: n
+    applikationsdistribution: y
+    system- och processförbättringar: n
+    livscykelhantering av system: n
+    it- och systemsupport: n
+- source_id: '7705899'
+  accepted:
+  - requirements engineering
+  rejected:
+  - systemförvaltningsmodellen
+  - supplier management
+  - financial management
+  - IT services
+  - vendor management
+  - financial systems
+  - finance
+  - budgeting
+  - system management
+  human_rejected: []
+  written:
+    systemförvaltningsmodellen: n
+    ekonomisystem: n
+    budgetarbete: n
+    it-tjänster: n
+    leverantörsamverkan: n
+    kravställning: y
+    ekonomi: n
+- source_id: '23983682'
+  accepted:
+  - 3D engines
+  rejected:
+  - live service games
+  - free-to-play
+  - live service free-to-play games
+  human_rejected: []
+  written:
+    3d engines: y
+    live service: n
+    free-to-play: n
+    live service free-to-play games: n
+- source_id: '23928013'
+  accepted: []
+  rejected:
+  - backend
+  - requirements engineering
+  - quality assurance
+  human_rejected: []
+  written:
+    requirement handling: n
+    quality assurance: n
+    backend: n
+- source_id: 83cf0d5d618c9514802b35132c994402c15917be
+  accepted: []
+  rejected: []
+  human_rejected: []
+  written: {}
+- source_id: '25150623'
+  accepted:
+  - web development
+  rejected: []
+  human_rejected: []
+  written:
+    webbutveckling: y
+- source_id: '26527485'
+  accepted: []
+  rejected: []
+  human_rejected: []
+  written: {}
+- source_id: '25443279'
+  accepted: []
+  rejected: []
+  human_rejected: []
+  written: {}
+- source_id: 0017-250270
+  accepted: []
+  rejected:
+  - printers
+  human_rejected:
+  - hardware
+  written:
+    skrivare: n
+- source_id: 022db78ab0c3730a00df52348b4c3925adc476fb
+  accepted: []
+  rejected:
+  - helpdesk
+  human_rejected: []
+  written:
+    helpdesk: n

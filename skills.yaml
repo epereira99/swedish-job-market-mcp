@@ -1,0 +1,539 @@
+# Curated skill dictionary (layer 2, and the target vocabulary for layers 1 and 3).
+#
+# Matching rules (src/se_jobmarket_mcp/pipeline/extract_skills.py):
+# - `name` and every entry in `aliases` match case-insensitively, on word boundaries, in the headline + ad text.
+#   Common Swedish inflections and compound heads are allowed after them ("Pythonutvecklare", "Azuremiljö",
+#   "maskininlärningen").
+# - `exact` entries match only with exactly that casing and no suffix: short names, or names that are also ordinary
+#   words (Go, R, C, CAN, REST, Excel, Spark). A name listed in `exact` is not also matched case-insensitively.
+# - Layer 1 (JobTech tags) maps a tag to a skill when the tag label equals the name or an alias, ignoring case.
+#   `exact` entries are never used for tags, because tag labels are case-normalized ("Can" could be the verb).
+#
+# Scope follows evals/labeling_guide.md: specific technical skills only; not generic activities ("programmering",
+# "systemutveckling", "support"), education, spoken languages or soft skills.
+
+version: 5
+
+skills:
+  # --- Programming and query languages -------------------------------------------------------------------------
+  - {id: python, name: Python, category: language}
+  - {id: java, name: Java, category: language, aliases: [java se]}
+  - {id: javascript, name: JavaScript, category: language, aliases: [ecmascript], exact: [JS]}
+  - {id: typescript, name: TypeScript, category: language}
+  - {id: csharp, name: "C#", category: language, aliases: [c-sharp, csharp]}
+  - {id: cpp, name: "C++", category: language}
+  - {id: c, name: C, category: language, exact: [C]}
+  - {id: go, name: Go, category: language, aliases: [golang], exact: [Go]}
+  - {id: rust, name: Rust, category: language}
+  - {id: kotlin, name: Kotlin, category: language}
+  - {id: swift, name: Swift, category: language, exact: [Swift]}
+  - {id: objective_c, name: Objective-C, category: language, aliases: [objective c, objc]}
+  - {id: scala, name: Scala, category: language}
+  - {id: r, name: R, category: language, exact: [R]}
+  - {id: matlab, name: MATLAB, category: language}
+  - {id: php, name: PHP, category: language}
+  - {id: ruby, name: Ruby, category: language}
+  - {id: perl, name: Perl, category: language}
+  - {id: sql, name: SQL, category: language, aliases: [t-sql, tsql, pl/sql, plsql]}
+  - {id: bash, name: Bash, category: language, aliases: [shell scripting, shellscript]}
+  - {id: powershell, name: PowerShell, category: language}
+  - {id: vba, name: VBA, category: language}
+  - {id: cobol, name: COBOL, category: language}
+  - {id: fortran, name: Fortran, category: language}
+  - {id: dart, name: Dart, category: language, exact: [Dart]}
+  - {id: elixir, name: Elixir, category: language}
+  - {id: erlang, name: Erlang, category: language}
+  - {id: haskell, name: Haskell, category: language}
+  - {id: fsharp, name: "F#", category: language}
+  - {id: vhdl, name: VHDL, category: language}
+  - {id: verilog, name: Verilog, category: language, aliases: [systemverilog]}
+  - {id: abap, name: ABAP, category: language}
+  - {id: groovy, name: Groovy, category: language}
+  - {id: lua, name: Lua, category: language}
+
+  # --- Web and backend frameworks ------------------------------------------------------------------------------
+  - {id: react, name: React, category: web, aliases: [react.js, reactjs]}
+  - {id: angular, name: Angular, category: web, aliases: [angularjs, angular.js]}
+  - {id: vue, name: Vue, category: web, aliases: [vue.js, vuejs, nuxt, nuxt.js]}
+  - {id: svelte, name: Svelte, category: web, aliases: [sveltekit]}
+  - {id: nextjs, name: Next.js, category: web, aliases: [nextjs]}
+  - {id: html, name: HTML, category: web, aliases: [html5]}
+  - {id: css, name: CSS, category: web, aliases: [css3, sass, scss, tailwind, tailwind css]}
+  - {id: jquery, name: jQuery, category: web}
+  - {id: wordpress, name: WordPress, category: web}
+  - {id: optimizely, name: Optimizely, category: web, aliases: [episerver]}
+  - {id: sitecore, name: Sitecore, category: web}
+  - {id: nodejs, name: Node.js, category: backend, aliases: [nodejs, express.js, expressjs]}
+  - {id: dotnet, name: .NET, category: backend, aliases: [dotnet, .net core, asp.net, asp.net core, asp.net mvc]}
+  - {id: spring, name: Spring, category: backend, aliases: [spring boot, springboot, spring framework], exact: [Spring]}
+  - {id: django, name: Django, category: backend}
+  - {id: flask, name: Flask, category: backend, exact: [Flask]}
+  - {id: fastapi, name: FastAPI, category: backend}
+  - {id: rails, name: Ruby on Rails, category: backend, exact: [Rails]}
+  - {id: laravel, name: Laravel, category: backend}
+  - {id: graphql, name: GraphQL, category: backend}
+  - {id: rest, name: REST, category: backend, aliases: [restful, rest-api, rest api, rest apis, restful api], exact: [REST]}
+  - {id: grpc, name: gRPC, category: backend}
+  - {id: microservices, name: Microservices, category: backend, aliases: [microservice, mikrotjänster, mikrotjänstarkitektur]}
+  - {id: entity_framework, name: Entity Framework, category: backend}
+  - {id: hibernate, name: Hibernate, category: backend}
+  - {id: jakarta_ee, name: Jakarta EE, category: backend, aliases: [j2ee, java ee]}
+
+  # --- Mobile ---------------------------------------------------------------------------------------------------
+  - {id: android, name: Android, category: mobile}
+  - {id: ios, name: iOS, category: mobile, exact: [iOS]}
+  - {id: react_native, name: React Native, category: mobile}
+  - {id: flutter, name: Flutter, category: mobile}
+  - {id: xamarin, name: Xamarin, category: mobile, aliases: [.net maui]}
+
+  # --- Databases ------------------------------------------------------------------------------------------------
+  - {id: postgresql, name: PostgreSQL, category: database, aliases: [postgres]}
+  - {id: mysql, name: MySQL, category: database, aliases: [mariadb]}
+  - {id: sql_server, name: SQL Server, category: database, aliases: [sql-server, mssql, ms sql, microsoft sql server, microsoft sql]}
+  - {id: oracle_db, name: Oracle Database, category: database, aliases: [oracle, oracle db]}
+  - {id: mongodb, name: MongoDB, category: database, aliases: [mongo]}
+  - {id: redis, name: Redis, category: database}
+  - {id: elasticsearch, name: Elasticsearch, category: database, aliases: [elastic search, opensearch, elk]}
+  - {id: cassandra, name: Cassandra, category: database}
+  - {id: neo4j, name: Neo4j, category: database}
+  - {id: sqlite, name: SQLite, category: database}
+  - {id: db2, name: Db2, category: database, aliases: [ibm db2]}
+  - {id: cosmos_db, name: Cosmos DB, category: database, aliases: [cosmosdb]}
+  - {id: dynamodb, name: DynamoDB, category: database}
+  - {id: nosql, name: NoSQL, category: database}
+  - {id: vector_db, name: Vector database, category: database, aliases: [vector databases, vektordatabas, vektordatabaser, pgvector, pinecone, weaviate, qdrant, milvus]}
+
+  # --- Data engineering and analytics ---------------------------------------------------------------------------
+  - {id: spark, name: Apache Spark, category: data, aliases: [pyspark, spark sql], exact: [Spark]}
+  - {id: kafka, name: Apache Kafka, category: data, aliases: [kafka]}
+  - {id: airflow, name: Apache Airflow, category: data, aliases: [airflow]}
+  - {id: dbt, name: dbt, category: data, aliases: [data build tool]}
+  - {id: databricks, name: Databricks, category: data}
+  - {id: snowflake, name: Snowflake, category: data}
+  - {id: bigquery, name: BigQuery, category: data}
+  - {id: redshift, name: Redshift, category: data}
+  - {id: synapse, name: Azure Synapse, category: data, aliases: [synapse analytics]}
+  - {id: data_factory, name: Azure Data Factory, category: data, aliases: [data factory], exact: [ADF]}
+  - {id: fabric, name: Microsoft Fabric, category: data}
+  - {id: hadoop, name: Hadoop, category: data, aliases: [hdfs], exact: [Hive]}
+  - {id: etl, name: ETL, category: data, aliases: [elt, etl/elt, data pipelines, data pipeline, datapipelines]}
+  - {id: data_warehouse, name: Data warehouse, category: data, aliases: [data warehousing, datalager, dwh, data lakehouse, lakehouse]}
+  - {id: data_modeling, name: Data modeling, category: data, aliases: [data modelling, datamodellering, dimensional modeling, database design, databasdesign]}
+  - {id: big_data, name: Big data, category: data}
+  - {id: pandas, name: pandas, category: data}
+  - {id: numpy, name: NumPy, category: data}
+  - {id: ssis, name: SSIS, category: data}
+  - {id: informatica, name: Informatica, category: data}
+  - {id: statistics, name: Statistics, category: data, aliases: [statistik, statistical analysis, statistisk analys]}
+
+  # --- BI and reporting -----------------------------------------------------------------------------------------
+  - {id: power_bi, name: Power BI, category: bi, aliases: [powerbi]}
+  - {id: tableau, name: Tableau, category: bi}
+  - {id: qlik, name: Qlik, category: bi, aliases: [qlikview, qlik sense]}
+  - {id: looker, name: Looker, category: bi}
+  - {id: ssrs, name: SSRS, category: bi}
+  - {id: excel, name: Excel, category: bi, aliases: [ms excel, microsoft excel], exact: [Excel]}
+  - {id: business_intelligence, name: Business intelligence, category: bi, exact: [BI]}
+
+  # --- Machine learning and AI ----------------------------------------------------------------------------------
+  - {id: machine_learning, name: Machine learning, category: ml_ai, aliases: [maskininlärning, ml]}
+  - {id: deep_learning, name: Deep learning, category: ml_ai, aliases: [djupinlärning, neural networks, neurala nätverk]}
+  - {id: ai, name: Artificial intelligence, category: ml_ai, aliases: [ai, artificiell intelligens]}
+  - {id: data_science, name: Data science, category: ml_ai}
+  - {id: computer_vision, name: Computer vision, category: ml_ai, aliases: [datorseende, bildanalys]}
+  - {id: nlp, name: NLP, category: ml_ai, aliases: [natural language processing, språkteknologi]}
+  - {id: pytorch, name: PyTorch, category: ml_ai}
+  - {id: tensorflow, name: TensorFlow, category: ml_ai, aliases: [keras]}
+  - {id: scikit_learn, name: scikit-learn, category: ml_ai, aliases: [sklearn, scikit learn]}
+  - {id: mlops, name: MLOps, category: ml_ai, aliases: [mlflow, kubeflow]}
+  - {id: sagemaker, name: SageMaker, category: ml_ai}
+  - {id: azure_ml, name: Azure Machine Learning, category: ml_ai, aliases: [azure ml]}
+  - {id: reinforcement_learning, name: Reinforcement learning, category: ml_ai}
+
+  # --- LLMs and agents (mostly 2023+) ---------------------------------------------------------------------------
+  - {id: llm, name: Large language models, category: llm, aliases: [llm, llms, large language model, språkmodeller, stora språkmodeller, språkmodell]}
+  - {id: generative_ai, name: Generative AI, category: llm, aliases: [genai, gen ai, generativ ai, generativ artificiell intelligens]}
+  - {id: rag, name: RAG, category: llm, aliases: [retrieval-augmented generation, retrieval augmented generation], exact: [RAG]}
+  - {id: prompt_engineering, name: Prompt engineering, category: llm, aliases: [prompting, promptdesign]}
+  - {id: ai_agents, name: AI agents, category: llm, aliases: [ai agent, ai-agenter, ai-agent, agentic ai, agentic, multi-agent]}
+  - {id: langchain, name: LangChain, category: llm}
+  - {id: langgraph, name: LangGraph, category: llm}
+  - {id: llamaindex, name: LlamaIndex, category: llm, aliases: [llama index]}
+  # "MCP" alone also meant Microsoft Certified Professional in older ads, so only the long forms match.
+  - {id: mcp, name: Model Context Protocol, category: llm, aliases: [mcp server, mcp servers, mcp-server, mcp-servrar]}
+  - {id: openai, name: OpenAI API, category: llm, aliases: [openai, azure openai, chatgpt, gpt-4, gpt-4o]}
+  - {id: hugging_face, name: Hugging Face, category: llm, aliases: [huggingface]}
+  - {id: copilot, name: GitHub Copilot, category: llm, aliases: [copilot, microsoft copilot, copilot studio]}
+  - {id: fine_tuning, name: Fine-tuning, category: llm, aliases: [fine tuning, finetuning]}
+
+  # --- Cloud ----------------------------------------------------------------------------------------------------
+  - {id: aws, name: AWS, category: cloud, aliases: [amazon web services, ec2, amazon ec2, s3, amazon s3, cloudwatch, amazon vpc]}
+  - {id: azure, name: Azure, category: cloud, aliases: [microsoft azure]}
+  - {id: gcp, name: Google Cloud, category: cloud, aliases: [gcp, google cloud platform]}
+  - {id: cloud, name: Cloud computing, category: cloud, aliases: [cloud, molntjänster, molnet, molnbaserad, molnbaserade, molnplattform, molnplattformar, cloud native, cloud-native]}
+  - {id: serverless, name: Serverless, category: cloud, aliases: [aws lambda, azure functions]}
+
+  # --- DevOps, infrastructure as code, containers ---------------------------------------------------------------
+  - {id: docker, name: Docker, category: devops}
+  - {id: kubernetes, name: Kubernetes, category: devops, aliases: [k8s, aks, eks, gke]}
+  - {id: openshift, name: OpenShift, category: devops}
+  - {id: terraform, name: Terraform, category: devops}
+  - {id: ansible, name: Ansible, category: devops}
+  - {id: puppet, name: Puppet, category: devops}
+  - {id: helm, name: Helm, category: devops, exact: [Helm]}
+  - {id: iac, name: Infrastructure as code, category: devops, aliases: [iac, infrastructure-as-code, bicep, arm templates, cloudformation, pulumi]}
+  - {id: ci_cd, name: CI/CD, category: devops, aliases: [ci, ci-cd, continuous integration, continuous delivery, continuous deployment, kontinuerlig integration]}
+  - {id: devops, name: DevOps, category: devops}
+  - {id: git, name: Git, category: devops, aliases: [github, gitlab, bitbucket, versionshantering, version control, versionskontroll]}
+  - {id: jenkins, name: Jenkins, category: devops}
+  - {id: github_actions, name: GitHub Actions, category: devops}
+  - {id: azure_devops, name: Azure DevOps, category: devops, aliases: [team foundation server, vsts], exact: [TFS]}
+  - {id: maven, name: Maven, category: devops}
+  - {id: gradle, name: Gradle, category: devops}
+  - {id: prometheus, name: Prometheus, category: devops}
+  - {id: observability, name: Observability, category: devops, aliases: [monitoring, övervakning, grafana, datadog, splunk, new relic, opentelemetry, kibana]}
+  - {id: sre, name: Site reliability engineering, category: devops, aliases: [site reliability, sre]}
+
+  # --- Operating systems, servers, virtualization ---------------------------------------------------------------
+  - {id: linux, name: Linux, category: os, aliases: [ubuntu, red hat, redhat, rhel, centos, debian]}
+  - {id: unix, name: Unix, category: os, aliases: [solaris]}
+  - {id: windows, name: Windows, category: os, aliases: [windows 10, windows 11, windows 7]}
+  - {id: windows_server, name: Windows Server, category: os, aliases: [windows-server]}
+  - {id: macos, name: macOS, category: os, aliases: [mac os, os x]}
+  - {id: vmware, name: VMware, category: os, aliases: [vsphere, esxi]}
+  - {id: hyper_v, name: Hyper-V, category: os, aliases: [hyperv]}
+  - {id: virtualization, name: Virtualization, category: os, aliases: [virtualisering]}
+  - {id: citrix, name: Citrix, category: os}
+  - {id: mainframe, name: Mainframe, category: os, aliases: [stordator, z/os]}
+
+  # --- Microsoft workplace and IT operations --------------------------------------------------------------------
+  - {id: active_directory, name: Active Directory, category: it_ops, aliases: [entra id, azure ad, azure active directory]}
+  - {id: microsoft_365, name: Microsoft 365, category: it_ops, aliases: [office 365, o365, m365, microsoft teams, ms teams]}
+  - {id: ms_office, name: Microsoft Office, category: it_ops, aliases: [ms office, office-paketet, officepaketet, microsoft word, ms word, microsoft outlook, ms outlook], exact: [Outlook]}
+  - {id: sharepoint, name: SharePoint, category: it_ops}
+  - {id: exchange, name: Exchange, category: it_ops, aliases: [exchange server, exchange online, microsoft exchange], exact: [Exchange]}
+  - {id: intune, name: Intune, category: it_ops, aliases: [sccm, mecm, endpoint manager]}
+  - {id: itil, name: ITIL, category: it_ops}
+  - {id: servicenow, name: ServiceNow, category: it_ops}
+  - {id: group_policy, name: Group Policy, category: it_ops, aliases: [gpo, grupprinciper]}
+  - {id: backup, name: Backup, category: it_ops, aliases: [veeam, säkerhetskopiering]}
+
+  # --- Networking and telecom -----------------------------------------------------------------------------------
+  - {id: networking, name: Networking, category: network, aliases: [nätverk, nätverksteknik, datanätverk, network engineering, nätverksinfrastruktur, network infrastructure, datakommunikation, data communication, nätverksdrift, nätdrift, network operations]}
+  - {id: tcp_ip, name: TCP/IP, category: network, aliases: [tcp, ip-nätverk]}
+  - {id: cisco, name: Cisco, category: network, aliases: [ccna, ccnp, ccie]}
+  - {id: routing_switching, name: Routing and switching, category: network, aliases: [routing, switching, switchar, routrar, bgp, ospf, routers]}
+  - {id: firewalls, name: Firewalls, category: network, aliases: [brandväggar, brandvägg, firewall, firewalls, palo alto, fortinet, fortigate, check point]}
+  - {id: dns_dhcp, name: DNS/DHCP, category: network, aliases: [dns, dhcp]}
+  - {id: vpn, name: VPN, category: network}
+  - {id: lan_wan, name: LAN/WAN, category: network, aliases: [lan, wan, wlan, wifi, wi-fi, sd-wan]}
+  - {id: telecom, name: Telecom, category: network, aliases: [telekom, telecommunications, 4g, 5g, lte], exact: [RAN]}
+  - {id: sdn, name: Software-defined networking, category: network, aliases: [sdn, nfv]}
+
+  # --- Security -------------------------------------------------------------------------------------------------
+  - {id: cybersecurity, name: Cybersecurity, category: security, aliases: [cyber security, cybersäkerhet, it-säkerhet, informationssäkerhet, information security, it security, infosec]}
+  - {id: iam, name: Identity and access management, category: security, aliases: [iam, identity management, behörighetshantering, okta, access management, behörighetsadministration, behörighetsstyrning, åtkomsthantering, identitets- och åtkomsthantering, role-based access control], exact: [RBAC]}
+  - {id: siem, name: SIEM, category: security, aliases: [security operations center, microsoft sentinel], exact: [SOC]}
+  - {id: pentesting, name: Penetration testing, category: security, aliases: [penetrationstester, penetrationstestning, pentest, pentesting, ethical hacking]}
+  - {id: iso_27001, name: ISO 27001, category: security, aliases: [iso27001, iso/iec 27001, iso 27000, iso27000, iso 27k]}
+  - {id: gdpr, name: GDPR, category: security, aliases: [dataskyddsförordningen]}
+  - {id: pki, name: PKI, category: security, aliases: [certifikathantering]}
+  - {id: devsecops, name: DevSecOps, category: security}
+
+  # --- Testing --------------------------------------------------------------------------------------------------
+  - {id: test_automation, name: Test automation, category: testing, aliases: [testautomatisering, testautomation, automatiserade tester, automated testing, automatiserad testning]}
+  - {id: selenium, name: Selenium, category: testing}
+  - {id: cypress, name: Cypress, category: testing}
+  - {id: playwright, name: Playwright, category: testing}
+  - {id: junit, name: JUnit, category: testing}
+  - {id: pytest, name: pytest, category: testing}
+  - {id: jest, name: Jest, category: testing, exact: [Jest]}
+  - {id: robot_framework, name: Robot Framework, category: testing}
+  - {id: tdd, name: TDD, category: testing, aliases: [test-driven development, test driven development, testdriven utveckling]}
+  - {id: istqb, name: ISTQB, category: testing}
+
+  # --- Embedded and hardware ------------------------------------------------------------------------------------
+  - {id: embedded, name: Embedded systems, category: embedded, aliases: [embedded, inbyggda system, inbyggd programvara, firmware]}
+  - {id: rtos, name: RTOS, category: embedded, aliases: [freertos, real-time operating system, realtidsoperativsystem]}
+  - {id: autosar, name: AUTOSAR, category: embedded}
+  - {id: can_bus, name: CAN bus, category: embedded, aliases: [can-buss, canbus], exact: [CAN]}
+  - {id: simulink, name: Simulink, category: embedded}
+  - {id: fpga, name: FPGA, category: embedded}
+  - {id: plc, name: PLC, category: embedded, aliases: [plc-programmering]}
+  - {id: iot, name: IoT, category: embedded, aliases: [internet of things, sakernas internet]}
+  - {id: yocto, name: Yocto, category: embedded}
+
+  # --- Business systems -----------------------------------------------------------------------------------------
+  - {id: sap, name: SAP, category: business_systems, aliases: [s/4hana, sap hana]}
+  - {id: dynamics_365, name: Dynamics 365, category: business_systems, aliases: [microsoft dynamics, dynamics crm, dynamics ax, dynamics nav, business central]}
+  - {id: salesforce, name: Salesforce, category: business_systems}
+  - {id: power_platform, name: Power Platform, category: business_systems, aliases: [power apps, powerapps, power automate]}
+  - {id: erp, name: ERP, category: business_systems, aliases: [affärssystem, enterprise resource planning]}
+  - {id: crm, name: CRM, category: business_systems}
+  - {id: jira, name: Jira, category: business_systems}
+  - {id: confluence, name: Confluence, category: business_systems}
+
+  # --- Methods and practices ------------------------------------------------------------------------------------
+  - {id: agile, name: Agile, category: practice, aliases: [agil, agila, agilt, agila metoder, agila arbetsmetoder, agilt arbetssätt, agile methods], exact: [SAFe]}
+  - {id: scrum, name: Scrum, category: practice}
+  - {id: kanban, name: Kanban, category: practice}
+  - {id: lean, name: Lean, category: practice, exact: [Lean, LEAN]}
+  - {id: ux, name: UX design, category: practice, aliases: [ux, användarupplevelse, ui/ux, ux/ui, interaktionsdesign, interaction design, user research]}
+  - {id: figma, name: Figma, category: practice, aliases: [adobe xd]}
+  - {id: accessibility, name: Accessibility, category: practice, aliases: [wcag, a11y, digital tillgänglighet]}
+  - {id: software_architecture, name: Software architecture, category: practice, aliases: [systemarkitektur, mjukvaruarkitektur, solution architecture, lösningsarkitektur, software design, mjukvarudesign, mjukvarukonstruktion]}
+  - {id: requirements, name: Requirements engineering, category: practice, aliases: [kravställning, kravhantering, kravanalys, requirements analysis, requirements management, kravinsamling, requirements gathering, kravfångst, requirements elicitation, requirement elicitation]}
+  - {id: oop, name: Object-oriented programming, category: practice, aliases: [objektorienterad programmering, objektorientering, oop, object-oriented design, object oriented design, oo design, objektorienterad design]}
+  - {id: domain_driven_design, name: Domain-driven design, category: practice, aliases: [ddd, domain driven design]}
+  - {id: event_driven, name: Event-driven architecture, category: practice, aliases: [event driven, event-driven, händelsedriven]}
+  - {id: api, name: APIs, category: practice, aliases: [api, apis, api-utveckling, api development, openapi, swagger]}
+  - {id: integration, name: System integration, category: practice, aliases: [systemintegration, integrationer, biztalk, mulesoft]}
+
+  # === v2 additions (DECISIONS C13) ===========================================================================
+  # Skills the labeler found in 2+ of the 506 discovery ads (none of them eval or human-labelled ads) that v1 lacked.
+  # Left out on purpose: generic words (programming, IT support, automation, troubleshooting), business skills
+  # (procurement, vendor management), role and degree words (projektledare, webbutvecklare, electrical engineering),
+  # entries that in the discovery ads mostly matched context, not a skill (electronics, frontend, backend, QA,
+  # algorithms: 11-27% of hits confirmed by the labeler; frontend, backend, QA and algorithms return in v3), and words that would mostly match something else: bare "Teams",
+  # "Word", "Chef" (Swedish for manager), "Vattenfall" (a company), "säkerhetsskydd" (security-clearance boilerplate).
+  # --- languages, backend ---------------------------------------------------------------------------------------
+  - {id: scripting, name: Scripting, category: language, aliases: [skript, skriptning, scriptning, skriptspråk, scriptspråk, script languages, scripting languages]}
+  - {id: xml, name: XML, category: backend}
+  - {id: json, name: JSON, category: backend}
+  - {id: soap, name: SOAP, category: backend, exact: [SOAP]}
+  - {id: web_services, name: Web services, category: backend, aliases: [webservices]}
+  - {id: soa, name: Service-oriented architecture, category: backend, aliases: [service oriented architecture, tjänsteorienterad arkitektur], exact: [SOA]}
+  - {id: distributed_systems, name: Distributed systems, category: backend, aliases: [distribuerade system, distributed computing]}
+  - {id: multithreading, name: Multithreading, category: backend, aliases: [multi-threading, multitrådning]}
+  - {id: rabbitmq, name: RabbitMQ, category: backend}
+  - {id: webhooks, name: Webhooks, category: backend, aliases: [webhook]}
+  - {id: websockets, name: WebSockets, category: backend, aliases: [websocket, webbsockets, web sockets]}
+  - {id: rxjava, name: RxJava, category: backend}
+  - {id: wpf, name: WPF, category: backend, exact: [WPF]}
+  - {id: databases, name: Databases, category: database, aliases: [databaser, database systems, databassystem]}
+  - {id: database_admin, name: Database administration, category: database, aliases: [databasadministration, databasadministratör, database administrator, databashantering, databasdrift, database management], exact: [DBA]}
+  - {id: stored_procedures, name: Stored procedures, category: database, aliases: [lagrade procedurer]}
+  # --- web ------------------------------------------------------------------------------------------------------
+  - {id: web_dev, name: Web development, category: web, aliases: [webbutveckling, webbprogrammering]}
+  - {id: bootstrap, name: Bootstrap, category: web}
+  - {id: redux, name: Redux, category: web}
+  - {id: ajax, name: AJAX, category: web}
+  - {id: xhtml, name: XHTML, category: web}
+  - {id: webpack, name: Webpack, category: web}
+  - {id: gulp, name: Gulp, category: web, aliases: [gulp.js]}
+  - {id: grunt, name: Grunt, category: web}
+  - {id: sitevision, name: Sitevision, category: web}
+  - {id: litium, name: Litium, category: web}
+  - {id: design_systems, name: Design systems, category: web, aliases: [design system, designsystem]}
+  - {id: seo, name: SEO, category: web, aliases: [sökmotoroptimering, search engine optimization, search engine optimisation], exact: [SEO]}
+  - {id: google_analytics, name: Google Analytics, category: web}
+  - {id: google_tag_manager, name: Google Tag Manager, category: web}
+  - {id: web_analytics, name: Web analytics, category: web, aliases: [webbanalys]}
+  # --- data, ML -------------------------------------------------------------------------------------------------
+  - {id: data_analysis, name: Data analysis, category: data, aliases: [dataanalys, data analytics, advanced analytics]}
+  - {id: data_visualization, name: Data visualization, category: bi, aliases: [datavisualisering, data visualisation]}
+  - {id: ab_testing, name: A/B testing, category: data, aliases: [a/b-testing, a/b-tester, a/b-testning, a/b tests, a/b test, ab-testning, ab testing]}
+  - {id: feature_engineering, name: Feature engineering, category: ml_ai}
+  - {id: image_processing, name: Image processing, category: ml_ai, aliases: [bildbehandling]}
+  - {id: gis, name: GIS, category: data, exact: [GIS]}
+  # --- devops, tools --------------------------------------------------------------------------------------------
+  - {id: containers, name: Containerization, category: devops, aliases: [containers, container, containerteknik, containerisering]}
+  - {id: configuration_management, name: Configuration management, category: devops, aliases: [konfigurationshantering, konfigurationsstyrning]}
+  - {id: release_management, name: Release management, category: devops, aliases: [releasehantering]}
+  - {id: argocd, name: Argo CD, category: devops, aliases: [argocd]}
+  - {id: gitops, name: GitOps, category: devops}
+  - {id: circleci, name: CircleCI, category: devops}
+  - {id: teamcity, name: TeamCity, category: devops}
+  - {id: gerrit, name: Gerrit, category: devops}
+  - {id: eclipse, name: Eclipse, category: devops}
+  - {id: visual_studio, name: Visual Studio, category: devops, aliases: [visualstudio, ms visual studio, microsoft visual studio]}
+  - {id: vscode, name: Visual Studio Code, category: devops, aliases: [vs code, vscode, visualstudio code]}
+  - {id: open_source, name: Open source, category: practice, aliases: [öppen källkod, open source software, opensource]}
+  # --- IT operations --------------------------------------------------------------------------------------------
+  - {id: ticketing, name: Ticketing systems, category: it_ops, aliases: [ärendehanteringssystem, ticketing system, ticket system, ärendesystem]}
+  - {id: system_administration, name: System administration, category: it_ops, aliases: [systemadministration, sysadmin]}  # not systemförvaltning: maintenance management (v3)
+  - {id: itsm, name: IT service management, category: it_ops, aliases: [service management, tjänstehantering], exact: [ITSM]}
+  - {id: incident_management, name: Incident management, category: it_ops, aliases: [incidenthantering, incident response]}
+  - {id: change_management, name: Change management, category: practice, aliases: [förändringsledning]}
+  - {id: software_packaging, name: Software packaging, category: it_ops, aliases: [applikationspaketering, mjukvarupaketering]}
+  - {id: iis, name: IIS, category: it_ops, exact: [IIS]}
+  - {id: easit, name: Easit, category: it_ops}
+  - {id: teamviewer, name: TeamViewer, category: it_ops}
+  - {id: zendesk, name: Zendesk, category: it_ops}
+  - {id: google_workspace, name: Google Workspace, category: it_ops, aliases: [g suite, gsuite, google apps]}
+  - {id: ms_project, name: Microsoft Project, category: business_systems, aliases: [ms project]}
+  # --- network, security ----------------------------------------------------------------------------------------
+  - {id: ethernet, name: Ethernet, category: network}
+  - {id: fiber_optics, name: Fiber optics, category: network, aliases: [fiberoptik, fibernät, fiber-optics, fiberoptisk, fiber]}
+  - {id: mpls, name: MPLS, category: network}
+  - {id: bluetooth, name: Bluetooth, category: network}
+  - {id: mqtt, name: MQTT, category: network}
+  - {id: network_security, name: Network security, category: security, aliases: [nätverkssäkerhet]}
+  - {id: encryption, name: Encryption, category: security, aliases: [kryptering, kryptografi, cryptography]}
+  - {id: mfa, name: Multi-factor authentication, category: security, aliases: [multifaktorautentisering, two-factor authentication, tvåfaktorsautentisering], exact: [MFA, 2FA]}
+  - {id: data_protection, name: Data protection, category: security, aliases: [dataskydd]}
+  - {id: cissp, name: CISSP, category: security}
+  - {id: cisa, name: CISA, category: security}
+  - {id: cism, name: CISM, category: security}
+  - {id: ceh, name: CEH, category: security, exact: [CEH]}
+  - {id: risk_management, name: Risk management, category: practice, aliases: [riskhantering, riskanalys, risk analysis, riskbedömning, risk assessment]}
+  # --- embedded, hardware ---------------------------------------------------------------------------------------
+  - {id: iso_26262, name: ISO 26262, category: embedded, aliases: [iso26262]}
+  - {id: microcontrollers, name: Microcontrollers, category: embedded, aliases: [microcontroller, mikrokontroller, mikrokontrollers, mikrokontrollrar]}
+  - {id: device_drivers, name: Device drivers, category: embedded, aliases: [drivrutiner, drivrutinsutveckling]}
+  - {id: dsp, name: Digital signal processing, category: embedded, aliases: [signalbehandling, signal processing, digital signalbehandling], exact: [DSP]}
+  - {id: real_time_systems, name: Real-time systems, category: embedded, aliases: [realtidssystem, real-time systems, realtime systems]}
+  - {id: lin_bus, name: LIN bus, category: embedded, aliases: [lin-buss], exact: [LIN]}
+  - {id: canoe, name: CANoe, category: embedded, aliases: [canalyzer, vector canoe], exact: [CANoe]}
+  - {id: scada, name: SCADA, category: embedded}
+  - {id: radar, name: Radar, category: embedded, aliases: [radarsystem]}
+  - {id: opengl, name: OpenGL, category: embedded}
+  - {id: rtl_design, name: RTL design, category: embedded, aliases: [rtl-design]}
+  - {id: uvm, name: UVM, category: embedded, exact: [UVM]}
+  - {id: sysml, name: SysML, category: embedded}
+  - {id: cad, name: CAD, category: embedded, exact: [CAD]}
+  - {id: qt, name: Qt, category: embedded, exact: [Qt]}
+  # --- testing --------------------------------------------------------------------------------------------------
+  - {id: unit_testing, name: Unit testing, category: testing, aliases: [unit tests, unit test, unittest, enhetstester, enhetstest, enhetstestning]}
+  - {id: integration_testing, name: Integration testing, category: testing, aliases: [integration tests, integration test, integrationstester, integrationstest, integrationstestning]}
+  - {id: system_testing, name: System testing, category: testing, aliases: [systemtest, systemtester, systemtestning, system tests]}
+  - {id: acceptance_testing, name: Acceptance testing, category: testing, aliases: [acceptanstest, acceptanstester, acceptanstestning, user acceptance testing, uat]}
+  - {id: usability_testing, name: Usability testing, category: testing, aliases: [användartester, användartestning, användbarhetstester, usability tests]}
+  - {id: manual_testing, name: Manual testing, category: testing, aliases: [manuell testning, manuella tester]}
+  - {id: test_management, name: Test management, category: testing, aliases: [testledning, testledare, testhantering, teststrategi, teststrategier, test strategy, test strategies, test planning, test plan, testplan, testplanering]}
+  - {id: formal_verification, name: Formal verification, category: testing, aliases: [formell verifiering]}
+  - {id: bdd, name: Behavior-driven development, category: testing, aliases: [behaviour-driven development, behavior driven development], exact: [BDD]}
+  - {id: testrail, name: TestRail, category: testing}
+  - {id: code_review, name: Code review, category: practice, aliases: [kodgranskning, code reviews]}
+  # --- methods, project models, design --------------------------------------------------------------------------
+  - {id: project_management, name: Project management, category: practice, aliases: [projektledning]}
+  - {id: prince2, name: PRINCE2, category: practice}
+  - {id: pmp, name: PMP, category: practice, exact: [PMP]}
+  - {id: pm3, name: PM3, category: practice}
+  - {id: pps, name: PPS, category: practice, exact: [PPS]}
+  - {id: props, name: PROPS, category: practice, exact: [PROPS]}
+  - {id: xlpm, name: XLPM, category: practice}
+  - {id: waterfall, name: Waterfall, category: practice, aliases: [vattenfallsmodellen, vattenfallsmetoden, vattenfallsmetodik]}
+  - {id: togaf, name: TOGAF, category: practice}
+  - {id: archimate, name: ArchiMate, category: practice}
+  - {id: enterprise_architecture, name: Enterprise architecture, category: practice, aliases: [verksamhetsarkitektur, it-arkitektur, it architecture]}
+  - {id: uml, name: UML, category: practice}
+  - {id: fmea, name: FMEA, category: practice}
+  - {id: functional_programming, name: Functional programming, category: practice, aliases: [funktionell programmering]}
+  - {id: design_patterns, name: Design patterns, category: practice, aliases: [designmönster, designpatterns]}
+  - {id: prototyping, name: Prototyping, category: practice, aliases: [prototyp, prototyper, prototypes, prototypframtagning]}
+  - {id: wireframing, name: Wireframing, category: practice, aliases: [wireframes, wireframe]}
+  - {id: ui_design, name: UI design, category: practice, aliases: [user interface design, ui-design, gränssnittsdesign, visual design, visuell design, graphical user interface, grafiskt användargränssnitt], exact: [GUI]}
+  - {id: sketch, name: Sketch, category: practice, exact: [Sketch]}
+  - {id: photoshop, name: Adobe Photoshop, category: practice, aliases: [photoshop]}
+  - {id: illustrator, name: Adobe Illustrator, category: practice, aliases: [illustrator]}
+
+  # === v3 additions (DECISIONS C18) ===========================================================================
+  # From the tightened guide (C16) on the same 506 discovery ads: names in 3+ ads whose layer-2 matches DeepSeek
+  # confirmed in 67%+ of ads, plus Eduardo's borderline picks (QA 41%). Backend's 46% was mostly job titles the old
+  # guide excluded ("Senior Backend Engineer"); by hand ~88% of its matches are about the job.
+  - {id: frontend_dev, name: Frontend development, category: web, aliases: [frontend, front-end, front end, frontendutveckling, frontend development, front-end development]}
+  - {id: backend_dev, name: Backend development, category: backend, aliases: [backend, back-end, back end, backendutveckling, backend development, back-end development]}
+  - {id: algorithms, name: Algorithms, category: practice, aliases: [algorithm, algoritmer, algoritm, algoritmutveckling, algorithm development]}
+  - {id: saas, name: SaaS, category: cloud}
+  - {id: system_design, name: System design, category: practice, aliases: [systemdesign]}
+  - {id: animation, name: Animation, category: practice, aliases: [animering]}
+  - {id: quality_assurance, name: Quality assurance, category: testing, aliases: [kvalitetssäkring], exact: [QA]}
+
+  # === v4 additions (DECISIONS C19) ===========================================================================
+  # Second round on the 506 discovery ads, relabelled after the job-title fix (C18). Full-stack is borderline (59% of
+  # matches confirmed), like backend; the rest are in 3 ads with every match confirmed.
+  - {id: fullstack_dev, name: Full-stack development, category: web, aliases: [fullstack, full-stack, full stack, fullstackutveckling, full-stack development, fullstack development]}
+  - {id: mdm, name: Mobile device management, category: it_ops, exact: [MDM]}
+  - {id: modeling_3d, name: 3D modeling, category: practice, aliases: [3d modeling, 3d modelling, 3d-modellering, 3d-modelling, 3d-modeling]}
+
+  # === v5 additions (DECISIONS C27) ===========================================================================
+  # From DeepSeek's labels of 2,002 second-round discovery ads (C26): names in 5+ ads whose wordings DeepSeek
+  # labelled in 67%+ of the ads that contain them. Kravfångst, test strategy, ISO 27000, OO design, distributed
+  # computing, network infrastructure, data communication and advanced analytics went in as aliases (above).
+  - {id: bamboo, name: Bamboo, category: devops}
+  - {id: openstack, name: OpenStack, category: cloud, aliases: [open stack]}
+  - {id: flexray, name: FlexRay, category: embedded}
+  - {id: capl, name: CAPL, category: embedded, exact: [CAPL]}
+  - {id: jboss, name: JBoss, category: backend}
+  - {id: subversion, name: Subversion, category: devops, exact: [SVN]}
+  - {id: test_design, name: Test design, category: testing, aliases: [testdesign]}
+  - {id: vlan, name: VLAN, category: network, aliases: [vlans]}
+  - {id: standard_3gpp, name: 3GPP, category: network}
+  - {id: jms, name: JMS, category: backend, aliases: [java message service], exact: [JMS]}
+  - {id: karma, name: Karma, category: testing, exact: [Karma]}
+  - {id: radius, name: RADIUS, category: network, exact: [RADIUS, Radius]}
+  - {id: responsive_design, name: Responsive design, category: web, aliases: [responsive web design, responsiv design, responsiv webbdesign]}
+  - {id: appium, name: Appium, category: testing}
+  - {id: dspace, name: dSPACE, category: embedded, aliases: [d-space]}
+  - {id: event_sourcing, name: Event sourcing, category: backend, aliases: [event-sourcing]}
+  - {id: nonfunctional_testing, name: Non-functional testing, category: testing, aliases: [non-functional tests, icke-funktionella tester, icke-funktionell testning]}
+  - {id: pega, name: Pega, category: business_systems}
+  - {id: sftp, name: SFTP, category: network}
+  - {id: sonarqube, name: SonarQube, category: devops, aliases: [sonarcube]}
+  - {id: tcl, name: Tcl, category: language, exact: [Tcl, TCL]}
+  - {id: tls, name: TLS, category: security, exact: [TLS]}
+  - {id: webrtc, name: WebRTC, category: web}
+  - {id: regression_testing, name: Regression testing, category: testing, aliases: [regressionstestning, regressionstester, regression tests]}
+  - {id: clean_code, name: Clean code, category: practice}
+  - {id: server_hardware, name: Server hardware, category: it_ops, aliases: [serverhårdvara, servermaskinvara]}
+  - {id: performance_testing, name: Performance testing, category: testing, aliases: [prestandatester, prestandatest, prestandatestning, performance tests, performance test]}
+  - {id: load_balancing, name: Load balancing, category: network, aliases: [load balancer, load balancers, lastbalansering]}
+  - {id: teamcenter, name: Teamcenter, category: business_systems, aliases: [team center engineering]}
+  - {id: database_development, name: Database development, category: database, aliases: [databasutveckling]}
+  - {id: caching, name: Caching, category: backend, aliases: [caches]}
+  - {id: drupal, name: Drupal, category: web}
+  - {id: microsoft_platform, name: Microsoft platform, category: it_ops, aliases: [microsoftplattform, microsoft-plattform, microsoft products, microsoftprodukt, microsoft-produkt, microsofts produkter]}
+  - {id: oauth, name: OAuth, category: security, aliases: [oauth2, oauth 2.0]}
+  - {id: information_architecture, name: Information architecture, category: practice, aliases: [informationsarkitektur]}
+  - {id: model_based_dev, name: Model-based development, category: embedded, aliases: [modellbaserad utveckling, model based development]}
+  - {id: pim, name: PIM, category: business_systems, aliases: [product information management], exact: [PIM]}
+  - {id: data_governance, name: Data governance, category: data}
+  - {id: adas, name: ADAS, category: embedded, exact: [ADAS]}
+  - {id: pair_programming, name: Pair programming, category: practice, aliases: [parprogrammering]}
+  - {id: security_architecture, name: Security architecture, category: security, aliases: [säkerhetsarkitektur]}
+  - {id: exploratory_testing, name: Exploratory testing, category: testing, aliases: [utforskande testning, utforskande tester]}
+  - {id: functional_safety, name: Functional safety, category: embedded, aliases: [funktionell säkerhet]}
+  - {id: jpa, name: JPA, category: backend, aliases: [jpa2, java persistence api]}
+  - {id: safety_critical, name: Safety-critical systems, category: embedded, aliases: [säkerhetskritiska system, safety critical, safety-critical]}
+  - {id: sso, name: Single sign-on, category: security, aliases: [single sign on, singel sign on], exact: [SSO]}
+  - {id: data_structures, name: Data structures, category: practice, aliases: [datastrukturer]}
+  - {id: wcf, name: WCF, category: backend, exact: [WCF]}
+  - {id: telematics, name: Telematics, category: embedded, aliases: [telematik]}
+  - {id: control_engineering, name: Control engineering, category: embedded, aliases: [reglerteknik, control theory]}
+  - {id: cucumber, name: Cucumber, category: testing}
+  - {id: it_governance, name: IT governance, category: practice, aliases: [it-styrning, it styrning]}
+  - {id: log_analysis, name: Log analysis, category: it_ops, aliases: [logganalys]}
+  - {id: vulnerability_analysis, name: Vulnerability analysis, category: security, aliases: [sårbarhetsanalys, sårbarhetsanalyser]}
+  - {id: master_data, name: Master data management, category: data, aliases: [masterdata, masterdatahantering, master data]}
+  - {id: data_architecture, name: Data architecture, category: data, aliases: [dataarkitektur]}
+  - {id: root_cause_analysis, name: Root cause analysis, category: practice, aliases: [grundorsaksanalys, grundorsaksanalyser]}
+  - {id: service_design, name: Service design, category: practice, aliases: [tjänstedesign]}
+  - {id: hardware_design, name: Hardware design, category: embedded, aliases: [hw design, hårdvarudesign]}
+  # Borderline, 50-66% confirmed, below the C18 bar; Eduardo accepted them all. Routers (to routing and switching), network operations and test
+  # planning went in as aliases (above); Microsoft products is merged into Microsoft platform.
+  - {id: unity, name: Unity, category: practice, exact: [Unity]}
+  - {id: electrical_architecture, name: Electrical architecture, category: embedded, aliases: [elarkitektur]}
+  - {id: hmi, name: HMI, category: embedded, aliases: [human-machine interface, human machine interface], exact: [HMI]}
+  - {id: build_systems, name: Build systems, category: devops, aliases: [build system, byggsystem]}
+  - {id: first_line_support, name: First-line support, category: it_ops, aliases: [first line support, first line-support, firstline-support, firstline support, 1st line support, 1st linesupport]}
+  - {id: nist, name: NIST, category: security, exact: [NIST]}
+  - {id: public_procurement, name: Public procurement, category: practice, aliases: [offentlig upphandling, offentliga upphandlingar]}
+  - {id: software_testing, name: Software testing, category: testing, aliases: [mjukvarutestning, mjukvarutest, sw testing, software tests]}
+  - {id: plm, name: Product lifecycle management, category: business_systems, aliases: [product life cycle management], exact: [PLM]}
+  - {id: client_management, name: Client management, category: it_ops, aliases: [klienthantering, klientmanagering]}
+  - {id: ecu, name: ECU, category: embedded, exact: [ECU, ECUs]}
+  - {id: sla, name: SLA, category: it_ops, aliases: [service level agreement, service level agreements], exact: [SLA, SLAs]}
+  - {id: autonomous_vehicles, name: Autonomous vehicles, category: embedded, aliases: [autonomous vehicle, autonoma fordon]}
+  - {id: paas, name: PaaS, category: cloud}
+  - {id: sdk, name: SDK, category: practice, exact: [SDK, SDKs]}
+  - {id: test_frameworks, name: Test frameworks, category: testing, aliases: [test framework, testramverk]}
+  - {id: communication_protocols, name: Communication protocols, category: network, aliases: [communication protocol, kommunikationsprotokoll]}
+  - {id: process_development, name: Process development, category: practice, aliases: [processutveckling]}
+  - {id: mvc, name: MVC, category: practice, aliases: [model-view-controller, model view controller], exact: [MVC]}
+  - {id: app_development, name: App development, category: mobile, aliases: [apputveckling, app-utveckling]}
+  - {id: test_tools, name: Test tools, category: testing, aliases: [test tool, testverktyg]}
+  - {id: authentication, name: Authentication, category: security, aliases: [autentisering, autentiseringsmetoder, authentication mechanisms]}
+  - {id: application_operations, name: Application operations, category: it_ops, aliases: [applikationsdrift]}
+  - {id: information_modeling, name: Information modeling, category: data, aliases: [information modelling, informationsmodellering, informationsmodell, information model]}
+  - {id: data_storage, name: Data storage, category: data, aliases: [datalagring]}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "swedish-job-market": {
+      "command": "uv",
+      "args": ["run", "se-jobmarket-mcp"],
+      "env": {"SE_JOBMARKET_DB": "data/jobmarket.duckdb"}
+    }
+  }
+}
