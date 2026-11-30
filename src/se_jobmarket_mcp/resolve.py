@@ -17,7 +17,7 @@ KINDS = ("skill", "category", "region", "occupation", "industry", "employer", "s
 # the big cities, whose names differ from their county's ("Göteborg" is in Västra Götalands län)
 CITY_COUNTIES = {"göteborg": "14", "gothenburg": "14", "malmö": "12", "malmo": "12"}
 MAX_EMPLOYER_NAMES = 50
-# English search terms for the Swedish taxonomy names (Claude's translations, not official labels; DECISIONS C32):
+# English search terms for the Swedish taxonomy names (Claude's translations, not official labels):
 # assistants ask for "IT consultancies", "staffing agencies" or "software developers"
 EN_OCCUPATION_GROUPS = {  # by SSYK 2012 code
     "2511": ["systems analysts", "it architects", "solution architects"],

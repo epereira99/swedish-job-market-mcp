@@ -1,4 +1,4 @@
-"""Hosted mode: Streamable HTTP for Cloud Run, open to all, with a per-IP rate limit and JSON logs (CLAUDE.md §5.4).
+"""Hosted mode: Streamable HTTP for Cloud Run, open to all, with a per-IP rate limit and JSON logs.
 
 Stateless JSON responses, so any instance can answer any request and an idle service scales to zero. Client IPs are
 held in memory for the rate-limit window only: they are never logged (uvicorn's access log is off).

@@ -4,12 +4,12 @@
   "title": "Swedish Job Market",
   "description": "Skill trends in 441,000 Swedish Data/IT job ads since 2016, by region, role and seniority",
   "repository": {"url": "https://github.com/epereira99/swedish-job-market-mcp", "source": "github"},
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "se-jobmarket-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {"type": "stdio"}
     }
   ],

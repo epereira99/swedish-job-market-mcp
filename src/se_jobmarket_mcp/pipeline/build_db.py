@@ -1,7 +1,7 @@
-"""Step 6: the served DuckDB file, from the pipeline's Parquet outputs (CLAUDE.md §5.1 "Served output").
+"""Step 6: the served DuckDB file, from the pipeline's Parquet outputs.
 
 No ad text, headlines or contact data: only codes, the employer, labels and skill hits. Industry is the 2-digit SNI
-division (DECISIONS P3). The file is written next to the target and renamed into place, so a failed build never
+division. The file is written next to the target and renamed into place, so a failed build never
 leaves a half-written file behind.
 
 Run: uv run python -m se_jobmarket_mcp.pipeline.build_db

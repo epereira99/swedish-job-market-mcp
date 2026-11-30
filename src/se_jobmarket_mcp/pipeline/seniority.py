@@ -1,6 +1,6 @@
 """Seniority, step 4 (rules): student | junior | mid | senior | unknown, from the headline and the ad text.
 
-The rules are the labelling guide's seniority table (evals/labeling_guide.md, revised by Eduardo, DECISIONS C22):
+The rules are the labelling guide's seniority table (evals/labeling_guide.md):
 - the title wins over the text;
 - junior words about the role give junior, always ("Är du nyutexaminerad eller har jobbat några år" is junior);
 - senior or lead about the role gives senior;
@@ -10,7 +10,7 @@ The rules are the labelling guide's seniority table (evals/labeling_guide.md, re
 - "några / flera års", "a few / several years" -> mid; "gedigen" / "extensive" without a number gives nothing.
 "Junior" and "senior" in the text only count about the role ("we are looking for a senior ..."), not colleagues
 ("mentoring junior staff", "seniora kollegor"). A student signal in the text only counts without any other signal.
-Ads the rules leave as `unknown` stay unknown: there is no LLM pass over the corpus (DECISIONS C26).
+Ads the rules leave as `unknown` stay unknown: there is no LLM pass over the corpus.
 
 Run: uv run python -m se_jobmarket_mcp.pipeline.seniority
 """

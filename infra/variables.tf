@@ -5,7 +5,7 @@ variable "project_id" {
 
 variable "region" {
   type    = string
-  default = "europe-north2" # Stockholm (DECISIONS C34)
+  default = "europe-north2" # Stockholm
 }
 
 variable "github_repo" {
@@ -21,7 +21,7 @@ variable "billing_account" {
 
 variable "budget_amount" {
   type    = number
-  default = 100 # about the $10 a month decided in CLAUDE.md §5.4, in budget_currency; alerts at 50, 90 and 100%
+  default = 100 # about $10 a month, in budget_currency; alerts at 50, 90 and 100%
 }
 
 variable "budget_currency" {

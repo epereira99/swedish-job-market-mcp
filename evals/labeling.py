@@ -13,8 +13,8 @@ import duckdb
 
 BLIND_DIR = Path("data/labeling/blind")
 LABELS = Path("evals/labels/human_blind.yaml")
-N, DEV = 50, 10  # DEV ads may be used to tune the labeler; the other 40 are held out (DECISIONS C5)
-SENIORITY = {"student", "junior", "mid", "senior", "unknown"}  # student added 2026-11-18 (DECISIONS C9)
+N, DEV = 50, 10  # DEV ads may be used to tune the labeler; the other 40 are held out
+SENIORITY = {"student", "junior", "mid", "senior", "unknown"}  # student added 2026-11-18
 LANGUAGE_FIELDS = (
     "languages_required: unknown  # unknown if the ad says nothing about languages, else a list: [swedish]\n"
     "languages_merit: unknown  # spoken languages that are a plus; [] if none\n"

@@ -1,4 +1,4 @@
-# Every GCP resource the project uses (CLAUDE.md §5.4). Region europe-north2 throughout.
+# Every GCP resource the project uses. Region europe-north2 throughout.
 #
 # Bootstrap, once: the state bucket must exist before `terraform init` (see infra/README.md).
 # Cloud Run starts on a placeholder image; release.yml deploys the real one and refresh.yml pins each data version
@@ -167,7 +167,7 @@ resource "google_cloud_run_v2_service_iam_member" "public" {
   name     = google_cloud_run_v2_service.mcp.name
   location = var.region
   role     = "roles/run.invoker"
-  member   = "allUsers" # decided in CLAUDE.md §5.2: open endpoint, per-IP rate limit, budget alert
+  member   = "allUsers" # by design: open endpoint, per-IP rate limit, budget alert
 }
 
 # --- GitHub Actions, keyless (Workload Identity Federation) ---------------------------------------------------------

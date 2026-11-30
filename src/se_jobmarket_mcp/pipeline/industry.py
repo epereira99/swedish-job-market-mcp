@@ -1,8 +1,8 @@
 """Step 5: the employer's industry (SNI code) from SCB's company register, joined on the org number.
 
-Source: SCB's weekly bulk file of the register, an EU high-value dataset (docs/data-report.md §4, DECISIONS P2). Only
+Source: SCB's weekly bulk file of the register, an EU high-value dataset (docs/data-report.md §4). Only
 `org nr -> SNI` is used; no names or addresses leave this step. Ads before 2021 have no org number, so the industry
-covers 2021+ only (P1). The SNI is the advertiser's industry: staffing firms (SNI 78) post for their clients (P3).
+covers 2021+ only. The SNI is the advertiser's industry: staffing firms (SNI 78) post for their clients.
 
 Run: uv run python -m se_jobmarket_mcp.pipeline.industry
 """

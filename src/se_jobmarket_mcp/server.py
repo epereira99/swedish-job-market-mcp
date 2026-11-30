@@ -21,9 +21,9 @@ from se_jobmarket_mcp import config, data, hosted
 from se_jobmarket_mcp import query as db
 from se_jobmarket_mcp.resolve import Resolution, Resolver
 
-SMALL_SAMPLE = 30  # decided in CLAUDE.md §5.2: warn below this many ads in a period, still return the number
+SMALL_SAMPLE = 30  # warn below this many ads in a period, still return the number
 FIRST_MONTH = date(config.FIRST_YEAR, 1, 1)
-INDUSTRY_FROM = date(2021, 1, 1)  # ads before 2021 have no org number, so no industry (DECISIONS P1)
+INDUSTRY_FROM = date(2021, 1, 1)  # ads before 2021 have no org number, so no industry
 METHODOLOGY = Path(__file__).with_name("methodology.md")
 READ_ONLY = ToolAnnotations(readOnlyHint=True, idempotentHint=True, openWorldHint=False)
 

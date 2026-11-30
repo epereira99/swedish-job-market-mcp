@@ -1,4 +1,4 @@
-"""Step 7: validate the served file, then stage it as a new version for the bucket (CLAUDE.md §5.1 "Refresh").
+"""Step 7: validate the served file, then stage it as a new version for the bucket.
 
 If any check fails, the script exits non-zero and stages nothing, so the refresh workflow uploads and deploys nothing
 and the service stays on the last good version. The checks:

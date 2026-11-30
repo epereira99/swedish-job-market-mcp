@@ -1,4 +1,4 @@
-"""Checkpoint 5: how well models use the MCP server (CLAUDE.md §5.3 item 4, DECISIONS C31).
+"""Checkpoint 5: how well models use the MCP server.
 
 Each approved question in evals/agent_questions.yaml is asked cold to each model over OpenRouter, with the server's
 tools and instructions; the tool calls run on the real server, in-process, over the MCP protocol. Scored:

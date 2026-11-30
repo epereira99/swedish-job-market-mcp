@@ -1,6 +1,6 @@
 [project]
 name = "se-jobmarket-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for skill trends in Swedish Data/IT job ads (JobTech, 2016 onwards)"
 readme = "README.md"
 license = "MIT"
@@ -21,6 +21,11 @@ se-jobmarket-mcp = "se_jobmarket_mcp.server:main"
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
+notebook = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.17.2",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -32,10 +37,10 @@ only-include = ["src"]  # not the whole folder: a local build would pick up priv
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["notebooks"]  # one-off spike scripts, kept verbatim as the record behind docs/data-report.md
+extend-exclude = ["notebooks/checkpoint0"]  # one-off spike scripts, kept verbatim as the record behind docs/data-report.md
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
-pythonpath = ["evals"]  # eval scripts are plain modules, not part of the package
+pythonpath = ["evals", "notebooks"]  # plain modules, not part of the package

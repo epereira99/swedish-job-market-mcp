@@ -122,7 +122,7 @@ def test_included_by_field_occupation_or_title():
         "Python-utvecklare",
         "Javautvecklare",
         "Embedded Software Engineer",
-        "Account Manager - Software",  # tech sales count (C29)
+        "Account Manager - Software",  # tech sales count
         "Doktorand i datavetenskap med inriktning mot maskininlärning",  # so do PhD ads
         "PhD student position in Neuro-symbolic AI",
         "Exjobb: AI för prediktivt underhåll",

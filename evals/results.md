@@ -1,6 +1,6 @@
 # Eval results
 
-One row per run (CLAUDE.md §9.6). Skill metrics are micro-averaged over (ad, skill) pairs.
+One row per run. Codes such as C16 are entries in the internal decision log. Skill metrics are micro-averaged over (ad, skill) pairs.
 
 - **P**: share of predicted skills that the labels contain.
 - **R**: recall over labels that map to a dictionary skill. Optimistic by construction: labels are mapped to skills
@@ -146,7 +146,7 @@ guide (prompt `21749f8c` + quote fixes); 38 DeepSeek-only skills accepted, 70 re
   3 ads got worse and 1 better (ads 15, 21, 22, 40 vs 37). This is run-to-run variation of the model (one run per prompt,
   no fixed sampling), worth ±7 points on 40 ads; the eval ads are labelled once and cached, so their labels don't drift.
 
-## Seniority (CLAUDE.md §5.3 item 2)
+## Seniority
 
 Rules: `pipeline/seniority.py`, the guide's seniority table applied literally (title wins; lowest level accepted;
 years by their minimum; numbers above 12 ignored as company history; "senior" counts in the title only). Tuned on the
@@ -314,3 +314,19 @@ arithmetic accepted; wrong numbers counted). The checker was tuned on 3 pilot qu
 - **Single runs vary:** each run draws new answers (no temperature), so the strict number score moves by up to ~10
   points between runs of the same model (Luna 98% -> 88% -> 95%). Total Checkpoint 5 spend: $0.53 (pilot $0.009,
   runs $0.18, $0.17, $0.17).
+
+## Tags-alone baseline, checked again (Checkpoint 7, 2026-11-30)
+
+Layer 1 ignores JobTech tags whose label is an exact-case dictionary term ("go", "excel", "spark": ambiguous in lower
+case; 71 skills have such a term). So "tags alone" understates JobTech's own recall. Rescored on the same 1,012 eval ads
+and labels, dictionary v5, git 5184dc6 + uncommitted, no LLM calls:
+
+| Variant | Precision | Recall |
+|---|---|---|
+| Tags alone, as published | 85.4% | 66.2% |
+| Tags alone, exact-case terms counted too | 80.4% | 70.5% |
+| Tags + dictionary (served) | 82.3% | 92.0% |
+| Tags + dictionary, exact-case tags counted too | 78.8% | 92.3% |
+
+The served data stays as it is (+0.3 recall would cost 3.5 points of precision), but the comparison to quote is
+**66-71% vs 92%**, not 66% vs 92%.

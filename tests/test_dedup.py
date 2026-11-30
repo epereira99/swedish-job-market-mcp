@@ -133,7 +133,7 @@ def test_repost_group_keeps_all_counties_and_largest_vacancy_count(tmp_path):
 
 
 def test_repost_group_keeps_the_data_it_field_copy(tmp_path):
-    # the same posting filed under another occupation first (C29): the Data/IT-field copy stays the kept id
+    # the same posting filed under another occupation first: the Data/IT-field copy stays the kept id
     rows = [
         row("1", published_at="2025-03-01T08:00:00", included_by="title"),
         row("2", published_at="2025-03-20T08:00:00", included_by="field"),

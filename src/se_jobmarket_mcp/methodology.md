@@ -14,7 +14,8 @@
 - **Platsbanken under-represents tech jobs.** Many employers post only on LinkedIn, Teamtailor or their own site, so
   the data shows **trends and shares, not market size**. Total ad volume also swings with the economy (COVID,
   hiring freezes), which is why `share` (ads with the skill / all ads matching the filters) is the headline metric.
-- The latest period is partial: it runs up to `data_as_of`.
+- The latest period is partial: it runs up to `data_as_of`. The last two months can also miss a few ads, probably ones
+  that closed just before a refresh (2.6% of the newest ads in the one refresh measured).
 
 ## Fields (served file)
 
@@ -41,11 +42,17 @@ ads (the ads let in by occupation or title were not in the eval) labelled
 by an LLM labeler (DeepSeek V4.1 Flash, stratified by year and language; dictionary v5): **precision 82.3%**,
 **recall 92.0%** of the skills that are in the dictionary, and 70.9% of all skills once out-of-dictionary labels are
 weighted by the labeler's measured precision on them. That last measure is lowest for the newest years (2025: 64.5%,
-2026: 65.4%). JobTech's tags alone find far fewer: recall 66.2%. The labeler itself was checked against 40 ads
+2026: 65.4%). JobTech's tags alone find far fewer: recall 66.2%, or 70.5% when tags for words that are ambiguous in
+lower case ("go", "excel"), which layer 1 ignores, are counted too. The labeler itself was checked against 40 ads
 labelled by hand: 95% precision on dictionary skills.
 
 What this means for trends: a skill's share is a slight undercount, roughly stable over time for established skills.
 A skill can only be counted if it is in the dictionary; `list_dimensions(kind="skills")` lists them.
+
+**A match is a mention, not always a requirement.** Some skills are often named in text about the employer or the
+application, not the job. Two found by reading ads: **GDPR** (12 of 15 ads from 2024-26 only say something like
+"because of GDPR we do not take applications by e-mail"; do not report its rise as demand) and **Artificial
+intelligence** (in about 6 of 20 ads it only describes the employer or its products).
 
 **Categories.** Every skill has one category (`llm`, `cloud`, `ml_ai`, `data`, `security`, ...). A category counts an ad
 once when it names any of the category's skills, so its share is not the sum of its skills' shares. Broad categories
@@ -55,14 +62,16 @@ such as `practice` (Scrum, UML, design patterns, ...) mix unrelated skills, and 
 
 Rules on the headline and text (title first, then "junior"/"senior" about the role, then years of experience: under
 2 junior, 2-3 mid, 4+ senior). **44.3% of all ads stay `unknown`**; a seniority filter only counts the labelled ones.
-Accuracy against the labeler on the 1,012 ads: 86.2%.
+Accuracy against the labeler on the 1,012 ads: 86.2%. The junior share depends heavily on staffing agencies, which
+advertise most junior jobs (2021: 36% of their labelled ads, against 10.5% for other employers).
 
 ## Industry
 
 SNI codes come from SCB's company register (an EU high-value dataset), joined on the employer's org number. **Only ads
 from 2021 on have an org number**, so industry figures before 2021 are empty: 95.7% of 2021 ads get an industry, rising
 to 99.7% in 2026. The SNI is the advertiser's, not the client's: staffing and recruitment firms (SNI 78) post 29% of
-the ads that have an industry. Source: Statistics Sweden (SCB), company register.
+the ads that have an industry. The register is today's, so past figures can shift slightly at each refresh.
+Source: Statistics Sweden (SCB), company register.
 
 ## Small samples
 

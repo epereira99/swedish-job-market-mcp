@@ -1,6 +1,6 @@
 """Names for the codes in the ads (occupations, occupation groups, SNI industries), from the JobTech Taxonomy.
 
-Saved once to a local copy (`config.TAXONOMY_JSON`): the Taxonomy API is only guaranteed in office hours (CLAUDE.md §8).
+Saved once to a local copy (`config.TAXONOMY_JSON`): the Taxonomy API is only guaranteed in office hours.
 Occupation concepts are fetched by the ids the ads use, deprecated ones included, so old ads keep their names.
 
 Run: uv run python -m se_jobmarket_mcp.pipeline.taxonomy
@@ -24,7 +24,7 @@ def _query(query: str) -> list[dict]:
 
 def fetch(occupation_ids: list[str], group_ids: list[str]) -> dict:
     ids = occupation_ids + group_ids
-    concepts = [  # in chunks: ~1,000 ids (C29) make a GET URL too long
+    concepts = [  # in chunks: ~1,000 ids make a GET URL too long
         c
         for start in range(0, len(ids), 100)
         for c in _query(

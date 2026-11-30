@@ -1,7 +1,7 @@
 """Keep only Data/IT ads and flatten them to the fields this project uses.
 
 Data/IT is the Data/IT occupation field, plus a few Data/IT occupations the taxonomy files elsewhere, plus ads in other
-fields whose title names a Data/IT role (DECISIONS C29); `included_by` records which.
+fields whose title names a Data/IT role; `included_by` records which.
 
 Works on records from the archive and from both APIs, whose schemas differ (e.g. `occupation_field` is a list in the
 archive and an object in the APIs). Output fields are a whitelist, so contact data (`application_contacts`, employer
@@ -31,10 +31,10 @@ COLUMNS = {
     "municipality_code": "VARCHAR",
     "experience_required": "BOOLEAN",
     "vacancies": "INTEGER",  # number_of_vacancies: how many people the one ad hires
-    "working_hours": "VARCHAR",  # full_time | part_time | both (DECISIONS C10)
+    "working_hours": "VARCHAR",  # full_time | part_time | both
     "language": "VARCHAR",  # ours, same method for every source
     "jobtech_language": "VARCHAR",  # archive only; kept to check our detector against
-    "included_by": "VARCHAR",  # field | occupation | title (C29)
+    "included_by": "VARCHAR",  # field | occupation | title
 }
 
 
@@ -49,7 +49,7 @@ def is_data_it(ad: dict) -> bool:
     return any(f.get("concept_id") == DATA_IT_FIELD for f in _as_list(ad.get("occupation_field")))
 
 
-# Data/IT jobs the taxonomy files under another field (DECISIONS C29): included whatever the title says
+# Data/IT jobs the taxonomy files under another field: included whatever the title says
 DATA_IT_OCCUPATIONS = {
     "9U5Y_9Ji_uJq": "Dataingenjör",  # SSYK 3113, engineering
     "eTVL_hfE_Lyh": "Dataanalytiker",  # SSYK 2431, marketing
@@ -57,8 +57,8 @@ DATA_IT_OCCUPATIONS = {
     "yYHo_Ss4_Rw8": "Driftchef, data",
     "uXRf_emU_Fou": "GIS-ingenjör",
 }
-# Outside the Data/IT field: a title that names a Data/IT role. Tech management, sales, PhD and thesis ads count
-# (Eduardo, C29); "Business Developer", "systemingenjör" (systems engineering) and a bare "programmering" do not.
+# Outside the Data/IT field: a title that names a Data/IT role. Tech management, sales, PhD and thesis ads count;
+# "Business Developer", "systemingenjör" (systems engineering) and a bare "programmering" do not.
 _DEV = (
     r"software|mjukvaru|system|web|webb|app|mobil|mobile|front[- ]?end|back[- ]?end|full[- ]?stack|java|python|"
     r"\.net|c#|c\+\+|php|ios|android|react|game|spel|embedded|cloud|devops|bi|data|databas|sql|ai|ml|salesforce|applikations?|"

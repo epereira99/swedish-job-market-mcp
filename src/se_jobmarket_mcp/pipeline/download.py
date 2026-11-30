@@ -1,4 +1,4 @@
-"""Step 1: download Data/IT ads (filter.included_by, C29) into data/interim/*.parquet.
+"""Step 1: download Data/IT ads (filter.included_by) into data/interim/*.parquet.
 
 - Archive: JobTech's enriched historical files, one Parquet per period. Periods already converted are skipped.
 - Tail: ads newer than the archive, from the Historical API (closed ads) and JobSearch (open ads), day by day.
@@ -106,7 +106,7 @@ def load_archive_period(period: str) -> None:
 
 
 def fetch_window(api_url: str, start: datetime, end: datetime) -> list[dict]:
-    """Every ad published in [start, end), all fields: the title rule (C29) can't be asked of the API, so it is
+    """Every ad published in [start, end), all fields: the title rule can't be asked of the API, so it is
     applied here. A window with more ads than the API pages through is halved."""
     ads = []
     for offset in range(0, MAX_OFFSET + 1, PAGE):

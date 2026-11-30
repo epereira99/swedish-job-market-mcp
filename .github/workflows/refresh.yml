@@ -1,4 +1,4 @@
-# Weekly data refresh (CLAUDE.md §5.1): fetch new ads, rebuild, validate, publish a new version, deploy it.
+# Weekly data refresh: fetch new ads, rebuild, validate, publish a new version, deploy it.
 # The build state (filtered ads with their text, JobTech tags) lives in the private build bucket, so a run re-fetches
 # only the ads newer than the archive and tags only new ads. Any failing step stops the run before the next one:
 # failed validation uploads nothing, and the service stays on its current data version.

@@ -1,4 +1,4 @@
-"""Layer 1 input: tag every ad with JobTech's JobAd Enrichments API (DECISIONS P7).
+"""Layer 1 input: tag every ad with JobTech's JobAd Enrichments API.
 
 All ads go through the same tagger, so layer 1 has no break at the archive/API boundary. Every competency candidate is
 stored with its prediction score; the threshold is applied when tags are used, so it can change without re-tagging.

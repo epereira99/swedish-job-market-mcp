@@ -6,7 +6,7 @@ separately (recall_all includes them, recall only counts what the dictionary cov
 
 Out-of-dictionary labels are listed for the dev split only, so the dictionary is never grown from test ads.
 
-With machine labels (DeepSeek on the ~1,000 eval ads, C5/C17), results are also broken down by language and year, and
+With machine labels (DeepSeek on the ~1,000 eval ads), results are also broken down by language and year, and
 R_all is reported corrected: about half of the labeler's out-of-dictionary labels are not skills (P_OUTSIDE).
 
 Run: uv run python evals/extraction_eval.py [labels.yaml]
@@ -24,10 +24,10 @@ from se_jobmarket_mcp import config
 from se_jobmarket_mcp.pipeline.extract_skills import Matcher, load_dictionary
 
 LABELS = Path("evals/labels/human_blind.yaml")
-ADJUDICATED = Path("evals/labels/adjudicated.yaml")  # decisions that turn the test labels into the judged pool (C16)
+ADJUDICATED = Path("evals/labels/adjudicated.yaml")  # decisions that turn the test labels into the judged pool
 SYSTEMS = {"tags (layer 1)": (1,), "dictionary (layer 2)": (2,), "tags + dictionary": (1, 2)}
 EVAL_SAMPLE = Path("data/labeling/machine_sample.parquet")  # year and language of each eval ad
-P_OUTSIDE = 0.50  # labeler precision on out-of-dictionary labels, final judged pool (results.md, C17)
+P_OUTSIDE = 0.50  # labeler precision on out-of-dictionary labels, final judged pool (results.md)
 
 
 def label_skills(label: str, matcher: Matcher) -> set[str]:
@@ -128,7 +128,7 @@ def main() -> None:
     tables = [(s, [a for a in labels if a["split"] == s]) for s in ("test", "dev")]
     if ADJUDICATED.exists():
         pool = with_adjudication(tables[0][1], yaml.safe_load(ADJUDICATED.read_text()))
-        tables.insert(0, ("test, judged pool (C16)", pool))
+        tables.insert(0, ("test, judged pool", pool))
     for split, ads in tables:
         skills, outside = gold(ads, matcher)
         print(f"\n## {split}: {len(ads)} ads")

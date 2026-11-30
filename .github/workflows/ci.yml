@@ -1,5 +1,5 @@
 # Lint and the deterministic tests (unit tests, tool correctness on the fixture database) on every push.
-# LLM-based evals never run here (CLAUDE.md §5.3): they cost money and run by hand.
+# LLM-based evals never run here: they cost money and run by hand.
 name: CI
 on:
   push:

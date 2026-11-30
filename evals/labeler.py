@@ -1,4 +1,4 @@
-"""Automatic labeler (DECISIONS C5): an LLM labels ads with the same guide as the human labeller.
+"""Automatic labeler: an LLM labels ads with the same guide as the human labeller.
 
 Every skill comes with the ad's wording, a quote, and a canonical English name (the same for every language and
 spelling). Code drops any skill whose quote isn't in the ad or doesn't contain the ad's wording. Responses are cached
@@ -37,7 +37,7 @@ CACHE_DIR = Path("data/labeling/machine")
 SAMPLES = {
     "eval": (Path("data/labeling/machine_sample.parquet"), 46),
     "discovery": (Path("data/labeling/discovery_sample.parquet"), 23),
-    "discovery2": (Path("data/labeling/discovery2_sample.parquet"), 91),  # C26: the next dictionary round, ~2,000 ads
+    "discovery2": (Path("data/labeling/discovery2_sample.parquet"), 91),  # the next dictionary round, ~2,000 ads
 }
 CANDIDATES = Path("data/labeling/dictionary_candidates.tsv")
 ADJUDICATION = Path("data/labeling/adjudication.yaml")  # the human's review list; git-ignored because it quotes ads
@@ -94,7 +94,7 @@ def _version(system: str, schema: dict) -> str:
 
 PROMPT_VERSION = _version(SYSTEM, SCHEMA)
 
-# Seniority alone (DECISIONS C22): relabels seniority after a rule change without re-asking (and so changing) the
+# Seniority alone: relabels seniority after a rule change without re-asking (and so changing) the
 # skill labels, and lets a third model judge rules-vs-DeepSeek disagreements blind.
 SENIORITY_SYSTEM = f"""You label the seniority of a job ad. Apply the rules below literally, even when the result
 feels off. Give the words that decided the label as seniority_quote, copied from the ad ("" for unknown).
@@ -244,7 +244,7 @@ def _majority(values: list):
 
 
 def vote(machines: list[dict[str, dict]], k: int, matcher: Matcher) -> dict[str, dict]:
-    """C6 escalation: keep a skill only if at least k models found it (same `_agree` rule as scoring); seniority and
+    """Keep a skill only if at least k models found it (same `_agree` rule as scoring); seniority and
     languages by majority, ties to the first model."""
     out = {}
     for sid in machines[0]:
@@ -291,7 +291,7 @@ def _prior(item: dict, ids: set, decided: dict, matcher: Matcher) -> str | None:
 def adjudication_items(
     machines: list[dict], human: list[dict], matcher: Matcher, prior: list[dict] | None = None
 ) -> list[dict]:
-    """The pool to judge (C16), per ad: the human's own labels, and the skills any model found that the human labels
+    """The pool to judge, per ad: the human's own labels, and the skills any model found that the human labels
     lack (once per skill across models). Earlier decisions are filled in; new items are left as None."""
     prior_by_ad = {d["source_id"]: d for d in prior or []}
     out = []

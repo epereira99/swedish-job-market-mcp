@@ -1,4 +1,4 @@
-"""The served data file: which one to use, and fetching it from the public bucket (CLAUDE.md §5.4).
+"""The served data file: which one to use, and fetching it from the public bucket.
 
 In order:
 1. `SE_JOBMARKET_DB`: a local file, e.g. a fresh pipeline build (`data/jobmarket.duckdb`).

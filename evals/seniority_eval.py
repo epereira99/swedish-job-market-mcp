@@ -1,4 +1,4 @@
-"""Seniority eval (CLAUDE.md §5.3, item 2): the rules against labelled ads.
+"""Seniority eval: the rules against labelled ads.
 
 Three sets, each scored against its own reference:
 - dev: the 2,002 second-round discovery ads, DeepSeek labels under the current guide. The rules are tuned on these only.
@@ -7,7 +7,7 @@ Three sets, each scored against its own reference:
 Reports accuracy, the share each side leaves `unknown`, the rules' accuracy on the ads they do label (only the
 unknown ones go to the LLM), and a confusion matrix.
 
-Judging (DECISIONS C21): `disagreements` writes 50 random eval ads where the rules and DeepSeek disagree, the two
+Judging: `disagreements` writes 50 random eval ads where the rules and DeepSeek disagree, the two
 proposals shown in random order without their source; the human writes the right label; `judged` scores both.
 
 Run: uv run python evals/seniority_eval.py [dev|eval|test] [--errors N]
@@ -28,10 +28,10 @@ from se_jobmarket_mcp import config
 from se_jobmarket_mcp.pipeline.seniority import LEVELS, seniority
 
 SETS = {
-    "dev": Path("evals/labels/machine_discovery2_deepseek__deepseek-v4.1-flash.yaml"),  # current guide (C26)
-    "eval": Path("evals/labels/seniority_eval_deepseek__deepseek-v4.1-flash.yaml"),  # relabelled under C22 (`relabel`)
+    "dev": Path("evals/labels/machine_discovery2_deepseek__deepseek-v4.1-flash.yaml"),  # current guide
+    "eval": Path("evals/labels/seniority_eval_deepseek__deepseek-v4.1-flash.yaml"),  # relabelled (`relabel`)
     "test": Path("evals/labels/human_blind.yaml"),
-    "eval_old": Path("evals/labels/machine_eval_deepseek__deepseek-v4.1-flash.yaml"),  # pre-C22 rules: the judging
+    "eval_old": Path("evals/labels/machine_eval_deepseek__deepseek-v4.1-flash.yaml"),  # older rules: the judging
 }
 LABELS = (*LEVELS, "unknown")
 JUDGE_DIR = Path("data/labeling/seniority")  # git-ignored: the ads to read, the review file and the answer key
@@ -101,7 +101,7 @@ def write_disagreements() -> None:
     print(f"{len(items)} of {sum(rules[a][0] != ref[a] for a in rules)} disagreements -> {JUDGING}")
 
 
-JUDGE_MODEL = "anthropic/claude-sonnet-5.5"  # neither the rules nor DeepSeek (DECISIONS C22, option 1)
+JUDGE_MODEL = "anthropic/claude-sonnet-5.5"  # neither the rules nor DeepSeek
 BEFORE_C22 = JUDGE_DIR / "judging.before-c22.yaml"  # answers given before the rules were revised on them
 N_SPOT = 10
 
@@ -153,7 +153,7 @@ def score_judged() -> None:
 
 def relabel() -> None:
     """DeepSeek's seniority on the eval ads under the current guide, seniority-only so the skill labels stay as they
-    are (DECISIONS C22)."""
+    are."""
     from labeler import SENIORITY_SCHEMA, SENIORITY_SYSTEM, _seniority_only, label, sample_ads
 
     out, stats = label(

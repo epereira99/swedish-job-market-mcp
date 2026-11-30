@@ -22,8 +22,8 @@ qualify row_number() over (
     order by starts_with(source, 'archive') desc, version_ts desc nulls last, published_at desc, source desc,
              interim::varchar) = 1;
 
--- 2. Reposts: same employer + headline in the same month count once (CLAUDE.md §5.1). This also merges an ad seen
---    in both APIs, which share no id. The earliest copy is kept (a Data/IT-field copy first, C29, so a repost filed
+-- 2. Reposts: same employer + headline in the same month count once. This also merges an ad seen
+--    in both APIs, which share no id. The earliest copy is kept (a Data/IT-field copy first, so a repost filed
 --    under another occupation never replaces it), plus every county the group was posted in and its
 --    largest vacancy count (copies each say "1", so summing would count the copies again).
 create or replace table ads as

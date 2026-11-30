@@ -289,7 +289,7 @@ skills:
   - {id: api, name: APIs, category: practice, aliases: [api, apis, api-utveckling, api development, openapi, swagger]}
   - {id: integration, name: System integration, category: practice, aliases: [systemintegration, integrationer, biztalk, mulesoft]}
 
-  # === v2 additions (DECISIONS C13) ===========================================================================
+  # === v2 additions ===========================================================================
   # Skills the labeler found in 2+ of the 506 discovery ads (none of them eval or human-labelled ads) that v1 lacked.
   # Left out on purpose: generic words (programming, IT support, automation, troubleshooting), business skills
   # (procurement, vendor management), role and degree words (projektledare, webbutvecklare, electrical engineering),
@@ -428,8 +428,8 @@ skills:
   - {id: photoshop, name: Adobe Photoshop, category: practice, aliases: [photoshop]}
   - {id: illustrator, name: Adobe Illustrator, category: practice, aliases: [illustrator]}
 
-  # === v3 additions (DECISIONS C18) ===========================================================================
-  # From the tightened guide (C16) on the same 506 discovery ads: names in 3+ ads whose layer-2 matches DeepSeek
+  # === v3 additions ===========================================================================
+  # From the tightened guide on the same 506 discovery ads: names in 3+ ads whose layer-2 matches DeepSeek
   # confirmed in 67%+ of ads, plus Eduardo's borderline picks (QA 41%). Backend's 46% was mostly job titles the old
   # guide excluded ("Senior Backend Engineer"); by hand ~88% of its matches are about the job.
   - {id: frontend_dev, name: Frontend development, category: web, aliases: [frontend, front-end, front end, frontendutveckling, frontend development, front-end development]}
@@ -440,15 +440,15 @@ skills:
   - {id: animation, name: Animation, category: practice, aliases: [animering]}
   - {id: quality_assurance, name: Quality assurance, category: testing, aliases: [kvalitetssäkring], exact: [QA]}
 
-  # === v4 additions (DECISIONS C19) ===========================================================================
-  # Second round on the 506 discovery ads, relabelled after the job-title fix (C18). Full-stack is borderline (59% of
+  # === v4 additions ===========================================================================
+  # Second round on the 506 discovery ads, relabelled after the job-title fix. Full-stack is borderline (59% of
   # matches confirmed), like backend; the rest are in 3 ads with every match confirmed.
   - {id: fullstack_dev, name: Full-stack development, category: web, aliases: [fullstack, full-stack, full stack, fullstackutveckling, full-stack development, fullstack development]}
   - {id: mdm, name: Mobile device management, category: it_ops, exact: [MDM]}
   - {id: modeling_3d, name: 3D modeling, category: practice, aliases: [3d modeling, 3d modelling, 3d-modellering, 3d-modelling, 3d-modeling]}
 
-  # === v5 additions (DECISIONS C27) ===========================================================================
-  # From DeepSeek's labels of 2,002 second-round discovery ads (C26): names in 5+ ads whose wordings DeepSeek
+  # === v5 additions ===========================================================================
+  # From DeepSeek's labels of 2,002 second-round discovery ads: names in 5+ ads whose wordings DeepSeek
   # labelled in 67%+ of the ads that contain them. Kravfångst, test strategy, ISO 27000, OO design, distributed
   # computing, network infrastructure, data communication and advanced analytics went in as aliases (above).
   - {id: bamboo, name: Bamboo, category: devops}
@@ -510,7 +510,7 @@ skills:
   - {id: root_cause_analysis, name: Root cause analysis, category: practice, aliases: [grundorsaksanalys, grundorsaksanalyser]}
   - {id: service_design, name: Service design, category: practice, aliases: [tjänstedesign]}
   - {id: hardware_design, name: Hardware design, category: embedded, aliases: [hw design, hårdvarudesign]}
-  # Borderline, 50-66% confirmed, below the C18 bar; Eduardo accepted them all. Routers (to routing and switching), network operations and test
+  # Borderline, 50-66% confirmed, below the usual bar; Eduardo accepted them all. Routers (to routing and switching), network operations and test
   # planning went in as aliases (above); Microsoft products is merged into Microsoft platform.
   - {id: unity, name: Unity, category: practice, exact: [Unity]}
   - {id: electrical_architecture, name: Electrical architecture, category: embedded, aliases: [elarkitektur]}

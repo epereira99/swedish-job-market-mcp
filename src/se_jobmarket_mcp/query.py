@@ -1,4 +1,4 @@
-"""All SQL the MCP server runs (CLAUDE.md §9 rule 7), over the served DuckDB file.
+"""All SQL the MCP server runs, over the served DuckDB file.
 
 This is the layer to swap for BigQuery later: callers pass ids and dates and get plain Python values back.
 """

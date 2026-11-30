@@ -1,5 +1,5 @@
-"""Layer 3 model choice (Checkpoint 3): a candidate LLM on the eval ads layers 1-2 leave thin, scored against the C20
-(skills) and C25 (seniority) targets for several thresholds N, with the cost of a full run.
+"""Layer 3 model choice (Checkpoint 3): a candidate LLM on the eval ads layers 1-2 leave thin, scored against the
+skill and seniority targets for several thresholds N, with the cost of a full run.
 
 Layer 3 uses the labeler's prompt: skills with a quote (checked by code) and a canonical name, plus seniority. Code
 keeps only skills that map to a dictionary skill; the rest are the `unknown_terms` for dictionary review. One run on
@@ -88,7 +88,7 @@ def main() -> None:
         sen = {a: eval_llm[a]["seniority"] if a in layer3 else rules[a] for a in skills}  # never overrides the rules
         acc = sum(sen[a] == sen_ref[a] for a in skills) / len(skills)
         unk = sum(sen[a] == "unknown" for a in skills) / len(skills)
-        # C25 (2): human-unknown test ads that layer 3 gives a label (it only sees the rules-unknown ones)
+        # human-unknown test ads that layer 3 gives a label (it only sees the rules-unknown ones)
         overlabelled = sum(
             human_sen[a] == "unknown"
             and test_rules[a] == "unknown"
