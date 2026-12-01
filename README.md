@@ -56,10 +56,11 @@ Options (environment variables): `SE_JOBMARKET_NO_UPDATE=1` skips the daily chec
 
 ## Findings
 
-Shares of ads, January-September of each year. Method, full tables and caveats: [findings notebook](https://github.com/epereira99/swedish-job-market-mcp/blob/main/notebooks/findings.ipynb).
+Shares of ads, January-September of each year unless stated. Method, full tables and caveats: [findings notebook](https://github.com/epereira99/swedish-job-market-mcp/blob/main/notebooks/findings.ipynb).
 
-**LLM and agent skills went from 0.2% of ads in 2023 to 4.8% in 2026, and 6.4% in Stockholm county.** About 6.5% for
-developers and architects, 1-3% in support, operations and administration.
+**LLM and agent skills were in 8.4% of Stockholm county's ads in July-September 2026, and 4.3% in the rest of Sweden. Three
+years earlier it was 0.4% in both.** Over January-September 2026 they were in 4.8% of all ads: about 6.5% for developers
+and architects, 1-3% in support, operations and administration.
 
 ![LLM and agent skills per quarter](https://raw.githubusercontent.com/epereira99/swedish-job-market-mcp/main/docs/img/llm_skills.png)
 
@@ -120,7 +121,7 @@ Details: [evaluation results](https://github.com/epereira99/swedish-job-market-m
 
 ## Limitations
 
-- **Platsbanken under-represents tech jobs.** Many employers post only on LinkedIn, Teamtailor or their own site. Read
+- **Not every tech job is posted on Platsbanken,** and we found no reliable current figure for the share that is. Read
   shares and trends, not market size.
 - **A match is a mention, not always a requirement.** "GDPR" is mostly in recruitment text ("no applications by e-mail due
   to GDPR"), and "AI" is sometimes only in the company description.
