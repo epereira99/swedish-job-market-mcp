@@ -26,6 +26,8 @@ def download_register(out: Path = config.SCB_ZIP) -> Path:
     if not out.exists():
         out.parent.mkdir(parents=True, exist_ok=True)
         response = _retry(lambda: httpx.get(config.SCB_BULK_URL, timeout=TIMEOUT).raise_for_status())
+        if not zipfile.is_zipfile(io.BytesIO(response.content)):  # the server has answered 200 with an error page
+            raise zipfile.BadZipFile(f"{config.SCB_BULK_URL} returned {len(response.content)} bytes that are not a zip")
         out.write_bytes(response.content)
     return out
 
@@ -49,6 +51,22 @@ def read_register(zip_path: Path) -> tuple[Iterator[dict], str]:
     return register_rows(iter(text)), member
 
 
+def refresh_register(register: Path, download=download_register) -> str:
+    """Parse a fresh register into `register` and return its file name. If SCB's server is down, keep last week's
+    register (restored from the build bucket) with a warning: an industry a week old beats a failed refresh."""
+    source = register.with_suffix(".source")  # the register's file name, which carries its date
+    try:
+        rows, member = read_register(download())
+    except (httpx.HTTPError, zipfile.BadZipFile) as e:
+        if not (register.exists() and source.exists()):
+            raise
+        print(f"::warning::SCB register download failed ({e}); reusing the previous register {source.read_text()}")
+        return source.read_text()
+    write_parquet(rows, register, REGISTER_COLUMNS)
+    source.write_text(member)
+    return member
+
+
 def join(con: duckdb.DuckDBPyConnection, register: Path, ads: Path, register_file: str, out: Path) -> None:
     """One row per ad whose employer's org nr is in the register."""
     con.sql(f"""copy (
@@ -59,9 +77,8 @@ def join(con: duckdb.DuckDBPyConnection, register: Path, ads: Path, register_fil
 
 
 def main() -> None:
-    rows, member = read_register(download_register())
     register = config.INTERIM_DIR / "scb_sni.parquet"
-    write_parquet(rows, register, REGISTER_COLUMNS)
+    member = refresh_register(register)
     con = duckdb.connect()
     join(con, register, config.ADS_PARQUET, member, config.INDUSTRY_PARQUET)
     con.sql(f"""select year(a.published_at) y, count(*) ads, count(a.employer_org_nr) with_org_nr,
